@@ -57,7 +57,7 @@ export function LanguageSwitcher({ dark = true, className = '' }) {
 export function TopBar() {
   const { t, waLink } = useI18n();
   return (
-    <div className="bg-petrol text-white">
+    <div className="relative z-30 text-white">
       <div className="container-x flex h-10 items-center justify-between gap-3 text-[13px]">
         <div className="flex min-w-0 items-center gap-4">
           <a
@@ -82,7 +82,7 @@ export function TopBar() {
           </a>
         </div>
         <div className="flex items-center gap-4">
-          <span className="hidden text-white/80 lg:inline">{t('topbar.info')}</span>
+          <span className="hidden text-white lg:inline">{t('topbar.info')}</span>
           <LanguageSwitcher />
         </div>
       </div>
@@ -118,19 +118,20 @@ export function Header() {
     return () => window.removeEventListener('keydown', onKey);
   }, [open]);
 
+  // Sits on top of the hero video; turns solid petrol once the page is scrolled.
   return (
     <header
-      className={`sticky top-0 z-40 border-b bg-white/95 backdrop-blur transition-shadow ${
-        scrolled ? 'border-line shadow-soft' : 'border-transparent'
+      className={`sticky top-0 z-40 border-b text-white transition-colors ${
+        scrolled || open ? 'border-white/10 bg-petrol/95 backdrop-blur' : 'border-transparent'
       }`}
     >
       <div className="container-x flex h-[72px] items-center justify-between gap-4">
-        <Logo />
+        <Logo dark />
         <nav aria-label="Menu" className="hidden xl:block">
           <ul className="flex items-center gap-1">
             {NAV.map(([key, href]) => (
               <li key={key}>
-                <a href={href} className="rounded-full px-3 py-2 text-[15px] font-medium text-ink/85 transition-colors hover:bg-mint hover:text-petrol">
+                <a href={href} className="rounded-full px-3 py-2 text-[15px] font-medium text-white transition-colors hover:bg-white/15">
                   {t(`nav.${key}`)}
                 </a>
               </li>
@@ -143,7 +144,7 @@ export function Header() {
           </span>
           <button
             type="button"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-petrol hover:bg-mint xl:hidden"
+            className="inline-flex h-11 w-11 items-center justify-center rounded-full text-white hover:bg-white/15 xl:hidden"
             onClick={() => setOpen((v) => !v)}
             aria-expanded={open}
             aria-controls="mobile-menu"
@@ -155,7 +156,7 @@ export function Header() {
       </div>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-line bg-white xl:hidden">
+        <div id="mobile-menu" className="absolute inset-x-0 top-full border-t border-white/10 bg-petrol shadow-lift xl:hidden">
           <nav aria-label="Menu" className="container-x py-4">
             <ul className="flex flex-col">
               {NAV.map(([key, href]) => (
@@ -163,7 +164,7 @@ export function Header() {
                   <a
                     href={href}
                     onClick={() => setOpen(false)}
-                    className="block rounded-xl px-3 py-3 text-base font-medium text-petrol hover:bg-mint"
+                    className="block rounded-xl px-3 py-3 text-base font-medium text-white hover:bg-white/10"
                   >
                     {t(`nav.${key}`)}
                   </a>

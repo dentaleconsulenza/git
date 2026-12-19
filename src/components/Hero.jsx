@@ -26,7 +26,7 @@ function BackgroundVideo() {
   };
 
   return (
-    <div className="relative aspect-[16/10] w-full md:absolute md:inset-0 md:aspect-auto">
+    <div className="relative h-[calc(62.5vw+90px)] w-full md:absolute md:h-auto md:inset-0 md:aspect-auto">
       <div aria-hidden="true" className="absolute inset-0">
         <img src={heroVideo.poster(size)} alt="" fetchPriority="high" className="h-full w-full object-cover md:object-[50%_60%]" />
         {enabled && (
@@ -39,6 +39,8 @@ function BackgroundVideo() {
             className={`absolute inset-0 h-full w-full object-cover md:object-[50%_60%] ${started ? '' : 'opacity-0'}`}
           />
         )}
+        {/* Keeps the menu readable where it lies over the video */}
+        <div className="absolute inset-x-0 top-0 h-56 bg-gradient-to-b from-petrol/90 via-petrol/65 via-50% to-petrol/0" />
         {/* Petrol veil behind the text; on phones the text sits below the video instead */}
         <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-petrol to-petrol/0 md:hidden" />
         <div className="absolute inset-0 hidden bg-gradient-to-r from-petrol/95 from-25% via-petrol/75 via-60% to-petrol/20 md:block lg:from-15% lg:via-50% lg:to-petrol/0 lg:to-80%" />
@@ -46,7 +48,7 @@ function BackgroundVideo() {
       {started && (
         <button
           type="button" onClick={toggle} aria-label={paused ? t('hero.play') : t('hero.pause')}
-          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol/60 text-white hover:bg-petrol sm:right-6 sm:top-6"
+          className="absolute right-3 top-[125px] z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol/60 text-white hover:bg-petrol sm:right-6"
         >
           {paused ? <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
         </button>
@@ -61,9 +63,9 @@ export default function Hero() {
   const cards = [[Video, t('hero.card1')], [Handshake, t('hero.card2')]];
 
   return (
-    <section id="top" className="relative isolate overflow-hidden bg-petrol text-white">
+    <section id="top" className="relative isolate -mt-[113px] overflow-hidden bg-petrol text-white">
       <BackgroundVideo />
-      <div className="container-x relative grid gap-10 pb-12 pt-5 md:py-20 lg:min-h-[640px] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
+      <div className="container-x relative grid gap-10 pb-12 pt-5 md:pb-20 md:pt-[185px] lg:min-h-[750px] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:pb-24">
         <div className="self-center">
           <h1 className="text-[2.1rem] !text-white sm:text-5xl lg:text-[3.6rem]">
             <Rich text={t('hero.title')} highlightClass="text-[#7FDCCF]" />
