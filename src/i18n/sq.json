@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Consulenza Dentale Albania | Konsulencë dentare për pacientët nga Italia",
+    "description": "Konsultë falas, videokonsultë me kirurgun dhe 2 klinika partnere të përzgjedhura në Tiranë. 8 vjet përvojë, mbi 180 pacientë në muaj.",
+    "ogLocale": "sq_AL"
+  },
+  "brand": {
+    "line1": "Consulenza Dentale",
+    "line2": "Albania",
+    "tagline": "Konsulenti yt për t'u kuruar në Shqipëri"
+  },
+  "wa": {
+    "default": "Përshëndetje, dua një konsultë falas për dhëmbët e mi.",
+    "treatment": "Përshëndetje, dua një vlerësim falas për: {treatment}.",
+    "video": "Përshëndetje, dua të kërkoj një videokonsultë me kirurgun.",
+    "meeting": "Përshëndetje, dua të caktoj një takim në Itali.",
+    "subtitle": "Përgjigjemi në shqip"
+  },
+  "topbar": {
+    "waLabel": "Na shkruaj në WhatsApp",
+    "callLabel": "Na telefono nga Italia",
+    "info": "Konsultë falas · Përgjigje brenda 24 orëve",
+    "language": "Gjuha"
+  },
+  "nav": {
+    "how": "Si funksionon",
+    "clinics": "Klinikat partnere",
+    "treatments": "Trajtimet",
+    "video": "Videokonsulta",
+    "reviews": "Vlerësimet",
+    "faq": "Pyetje",
+    "cta": "Konsultë falas",
+    "openMenu": "Hap menunë",
+    "closeMenu": "Mbyll menunë",
+    "home": "Kthehu në fillim"
+  },
+  "hero": {
+    "title": "Konsulenti yt dentar për t'u kuruar në Shqipëri, *pa rreziqe dhe pa surpriza*",
+    "subtitle": "Vlerësojmë rastin tënd, të drejtojmë te klinika e duhur mes klinikave tona partnere dhe flet drejtpërdrejt me kirurgun, me videotelefonatë, para se të nisesh.",
+    "ctaWa": "Konsultë falas në WhatsApp",
+    "ctaMeet": "Cakto një takim në Itali",
+    "micro": "Konsulta e parë është falas dhe pa detyrim",
+    "chips": [
+      "8 vjet përvojë",
+      "180+ pacientë në muaj",
+      "2 klinika partnere të përzgjedhura",
+      "Videokonsultë me kirurgun"
+    ],
+    "card1": "Videotelefonatë me kirurgun para nisjes",
+    "card2": "Takim personal në Itali",
+    "imgAlt": "Konsulencë dentare: plani i trajtimit shpjegohet me qetësi"
+  },
+  "why": {
+    "eyebrow": "Pse të besosh te një konsulent",
+    "title": "Mos zgjidh një klinikë rastësisht. *Zgjidh atë që të përshtatet ty.*",
+    "text": "Çdo rast është i ndryshëm. Puna jonë është të të dëgjojmë, të kuptojmë se çfarë të nevojitet vërtet dhe të të lidhim me klinikën dhe kirurgun më të përshtatshëm për rastin tënd.",
+    "cards": [
+      {
+        "title": "Një person reference",
+        "text": "Ke një konsulent që flet gjuhën tënde dhe të ndjek nga mesazhi i parë deri në kthimin në shtëpi."
+      },
+      {
+        "title": "Klinika të përzgjedhura dhe të verifikuara",
+        "text": "Punojmë me 2 klinika partnere në Shqipëri që i njohim nga afër: ambientet, mjekët, materialet dhe rezultatet."
+      },
+      {
+        "title": "Vendos me qartësi",
+        "text": "Para nisjes njeh kirurgun, planin e trajtimit dhe preventivin me shkrim. Asnjë surprizë."
+      }
+    ]
+  },
+  "numbers": {
+    "label": "Shifrat tona",
+    "items": [
+      {
+        "value": "8",
+        "label": "vjet përvojë"
+      },
+      {
+        "value": "180+",
+        "label": "pacientë të ndjekur çdo muaj"
+      },
+      {
+        "value": "2",
+        "label": "klinika partnere në Shqipëri"
+      },
+      {
+        "value": "3",
+        "label": "gjuhë: italisht, shqip, anglisht"
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "Si funksionon",
+    "title": "Nga mesazhi i parë te *dentisti në Shqipëri*, në 5 hapa",
+    "text": "Një rrugëtim i qartë, me një person reference në çdo fazë.",
+    "imgAlt": "Klinikë dentare moderne dhe e ndriçuar",
+    "steps": [
+      {
+        "title": "Na shkruan",
+        "text": "Na trego çfarë do të doje të përmirësoje. Nëse ke një radiografi panoramike ose disa foto të dhëmbëve, na i dërgo: na ndihmojnë ta kuptojmë më mirë rastin tënd."
+      },
+      {
+        "title": "Konsultë falas",
+        "text": "Takohemi personalisht në Itali ose online. Dëgjojmë nevojat e tua dhe u përgjigjemi të gjitha pyetjeve."
+      },
+      {
+        "title": "Videokonsultë me kirurgun",
+        "text": "Flet drejtpërdrejt me kirurgun e klinikës së zgjedhur, i cili vlerëson rastin tënd dhe të shpjegon planin e trajtimit."
+      },
+      {
+        "title": "Preventivi dhe organizimi",
+        "text": "Merr preventivin me shkrim dhe të ndihmojmë të organizosh udhëtimin, transfertat dhe akomodimin sipas takimeve."
+      },
+      {
+        "title": "Trajtimi dhe ndjekja",
+        "text": "Të ndjekim gjatë kurave në Shqipëri dhe edhe pasi kthehesh në shtëpi."
+      }
+    ],
+    "cta": "Fillo me një konsultë falas"
+  },
+  "clinics": {
+    "eyebrow": "Klinikë dentare në Tiranë",
+    "title": "Dy klinika partnere në Tiranë, *të zgjedhura me kujdes*",
+    "subtitle": "Nuk punojmë me këdo. Të drejtojmë vetëm te struktura që i njohim personalisht.",
+    "city": "Tiranë, Shqipëri",
+    "partner": "Klinikë partnere",
+    "bullets": [
+      "E specializuar në implantologji dhe rehabilitime të plota",
+      "Kirurgë me përvojë shumëvjeçare",
+      "Materiale dhe implante nga marka të njohura",
+      "Mundësi për videokonsultë para nisjes"
+    ],
+    "note": "Zgjedhja e klinikës varet nga rasti yt: ta këshillojmë pas konsultës.",
+    "imgAlt": "Sallë trajtimi në një klinikë dentare partnere në Tiranë"
+  },
+  "video": {
+    "badge": "Pika jonë e fortë",
+    "title": "Fol me kirurgun *para se të rezervosh udhëtimin*",
+    "text": "Para nisjes organizojmë një videotelefonatë me kirurgun që do të kujdeset për ty. Mund të bësh të gjitha pyetjet që dëshiron për trajtimin, kohën dhe rezultatin e pritur. Nisu vetëm kur ndihesh i sigurt.",
+    "bullets": [
+      "Vlerësim i rastit tënd mbi radiografinë dhe fotot",
+      "Shpjegim i qartë i planit të trajtimit",
+      "Kohëzgjatja e qëndrimit dhe numri i udhëtimeve",
+      "Konsulenti është i pranishëm gjatë telefonatës dhe përkthen kur duhet"
+    ],
+    "cta": "Kërko videokonsultën",
+    "imgAlt": "Videotelefonatë në laptop për një konsultë në distancë"
+  },
+  "italy": {
+    "eyebrow": "Takim në Itali",
+    "title": "Preferon të flasim ballë për ballë? *Takohemi në Itali.*",
+    "text": "Caktojmë një takim për t'u njohur, për të parë bashkë situatën tënde dhe për të të shpjeguar gjithë rrugëtimin. Na telefono ose na shkruaj për të gjetur ditën e duhur.",
+    "call": "Telefono",
+    "wa": "Na shkruaj në WhatsApp",
+    "imgAlt": "Tavolinë për një takim konsulence me kafe dhe dokumente"
+  },
+  "treatments": {
+    "eyebrow": "Trajtimet për të cilat të orientojmë",
+    "title": "Implante dentare në Shqipëri, All-on-4 dhe *estetikë e buzëqeshjes*",
+    "text": "Të ndihmojmë të kuptosh cila zgjidhje i përshtatet rastit tënd dhe cila klinikë partnere është më e përshtatshme.",
+    "ask": "Kërko një vlerësim",
+    "items": [
+      {
+        "name": "Implantologji",
+        "text": "Zëvendësim i një ose më shumë dhëmbëve me implante të qëndrueshme."
+      },
+      {
+        "name": "All-on-4",
+        "text": "Nofull e plotë fikse mbi 4 implante."
+      },
+      {
+        "name": "All-on-6",
+        "text": "Nofull e plotë fikse mbi 6 implante, për më shumë stabilitet."
+      },
+      {
+        "name": "Faseta dentare",
+        "text": "Fletë të holla për të përmirësuar formën dhe ngjyrën e dhëmbëve."
+      },
+      {
+        "name": "Kurora zirkoni",
+        "text": "Kurora rezistente me pamje natyrale."
+      },
+      {
+        "name": "Proteza dentare",
+        "text": "Zgjidhje fikse ose të lëvizshme për të përtypur sërish mirë."
+      },
+      {
+        "name": "Graftim kockor",
+        "text": "Rindërtim i kockës kur nevojitet para implantit."
+      },
+      {
+        "name": "Estetikë e buzëqeshjes",
+        "text": "Ndërhyrje të kombinuara për një buzëqeshje harmonike."
+      }
+    ],
+    "note": "Trajtimet kryhen nga klinikat partnere. Kostoja përfundimtare varet nga rasti dhe tregohet në preventivin me shkrim."
+  },
+  "included": {
+    "eyebrow": "Turizëm dentar në Shqipëri, pa stres",
+    "title": "Gjithçka që të nevojitet, *në një pikë të vetme reference*",
+    "items": [
+      "Konsulta e parë falas",
+      "Takim në Itali ose online",
+      "Videokonsultë me kirurgun",
+      "Zgjedhja e klinikës më të përshtatshme për rastin tënd",
+      "Preventiv me shkrim para nisjes",
+      "Asistencë në gjuhën tënde gjatë gjithë rrugëtimit",
+      "Ndihmë për fluturimin, transfertat dhe akomodimin",
+      "Ndjekje pas kthimit në shtëpi"
+    ],
+    "cta": "Konsultë falas",
+    "wa": "Na shkruaj në WhatsApp",
+    "imgAlt1": "Karrige dentare në një ambient të pastër dhe modern",
+    "imgAlt2": "Model dentar për të shpjeguar një trajtim me implante",
+    "imgAlt3": "Pamje nga afër e një buzëqeshjeje të kujdesur"
+  },
+  "reviews": {
+    "eyebrow": "Vlerësimet",
+    "title": "Çfarë thonë pacientët *që kemi ndjekur*",
+    "rating": "4,9/5",
+    "ratingLabel": "Vlerësimi mesatar",
+    "demoLabel": "Vlerësime demo: do të zëvendësohen me vlerësime reale",
+    "placeholder": "Shembull",
+    "videoTitle": "Dëshmi me video",
+    "videoPlaceholder": "Video demo",
+    "play": "Luaj dëshminë me video të"
+  },
+  "form": {
+    "badge": "Konsultë falas · Pa detyrim",
+    "title": "Na trego rastin tënd. *Të kontaktojmë ne.*",
+    "text": "Na shkruaj në WhatsApp ose na lër numrin tënd: konsulenti yt të kontakton për të caktuar konsultën.",
+    "checks": [
+      "Konsulta e parë falas",
+      "Videokonsultë me kirurgun",
+      "Preventiv me shkrim",
+      "Ndihmë me udhëtimin dhe akomodimin"
+    ],
+    "cardTitle": "Konsulta jote falas",
+    "q1": "Përshëndetje {name}, çfarë do të doje të përmirësoje?",
+    "q1Options": [
+      "Një ose më shumë dhëmbë",
+      "Nofull e plotë (All-on-4/6)",
+      "Faseta ose kurora",
+      "Nuk e di ende"
+    ],
+    "prefix": "Prefiksi",
+    "privacy": "Pranoj përpunimin e të dhënave të mia për t'u kontaktuar.",
+    "privacyLink": "Lexo politikën e privatësisë",
+    "submit": "Më telefononi",
+    "sending": "Duke dërguar...",
+    "errors": {
+      "name": "Shkruaj emrin tënd.",
+      "phone": "Shkruaj një numër telefoni të vlefshëm.",
+      "privacy": "Për të vazhduar duhet të pranosh politikën e privatësisë.",
+      "send": "Kërkesa nuk u dërgua. Provo përsëri pas pak, ose na shkruaj në"
+    },
+    "successTitle": "Faleminderit, {name}!",
+    "successText": "Do të kontaktohesh brenda një kohe të shkurtër.",
+    "successWa": "Do një përgjigje më të shpejtë? Na shkruaj në WhatsApp",
+    "again": "Dërgo një kërkesë tjetër",
+    "waCta": "Na shkruaj në WhatsApp",
+    "or": "Ose të telefonojmë ne",
+    "callPrompt": "Preferon të telefonosh?",
+    "progress": "Pyetja {n} nga {total}",
+    "qName": "Si quhesh?",
+    "qPhone": "Në cilin numër mund të të kontaktojmë?",
+    "next": "Vazhdo",
+    "back": "Kthehu"
+  },
+  "faq": {
+    "eyebrow": "Pyetje të shpeshta",
+    "title": "Pyetje të shpeshta për *turizmin dentar në Shqipëri*",
+    "items": [
+      {
+        "q": "A jeni klinikë?",
+        "a": "Jo. Jemi një shërbim konsulence dentare: të ndihmojmë të zgjedhësh klinikën dhe kirurgun e duhur në Shqipëri dhe të shoqërojmë gjatë gjithë rrugëtimit."
+      },
+      {
+        "q": "A është vërtet falas konsulta e parë?",
+        "a": "Po. Konsulta e parë, personalisht në Itali ose online, është falas dhe pa detyrim. Ti vendos nëse dhe kur të vazhdosh."
+      },
+      {
+        "q": "A mund të flas me kirurgun para nisjes?",
+        "a": "Po, dhe kjo është një nga gjërat që na interesojnë më shumë. Organizojmë një videotelefonatë me kirurgun që do të kujdeset për ty, me konsulentin të pranishëm për të përkthyer kur duhet."
+      },
+      {
+        "q": "Ku bëhet takimi në Itali?",
+        "a": "Vendin dhe ditën i caktojmë bashkë, sipas vendit ku jeton dhe disponueshmërisë sonë. Na telefono ose na shkruaj dhe gjejmë zgjidhjen më të përshtatshme."
+      },
+      {
+        "q": "Si e zgjidhni klinikën e duhur për mua?",
+        "a": "Vlerësojmë rastin tënd, nevojat dhe preferencat e tua. Pastaj të këshillojmë klinikën partnere dhe kirurgun më të përshtatshëm. Vendimi përfundimtar mbetet gjithmonë yti."
+      },
+      {
+        "q": "Sa kohë duhet të qëndroj në Shqipëri?",
+        "a": "Varet nga trajtimi. Për disa mjaftojnë pak ditë, për implantet zakonisht duhen dy udhëtime me disa muaj diferencë. Kohët dhe numri i udhëtimeve të shpjegohen para nisjes."
+      },
+      {
+        "q": "Sa mund të kursej krahasuar me Italinë?",
+        "a": "Shumë pacientë shpenzojnë më pak se në Itali, por kursimi ndryshon nga rasti në rast. Prandaj nuk japim shifra të përgjithshme: merr një preventiv personal me shkrim para se të vendosësh."
+      },
+      {
+        "q": "Kush më ndihmon me fluturimin, transfertat dhe akomodimin?",
+        "a": "Të ndihmojmë ne të organizosh gjithçka sipas takimeve: këshilla për fluturimet, transferta nga aeroporti dhe akomodim pranë klinikës."
+      },
+      {
+        "q": "Çfarë ndodh nëse kam një problem pas kthimit?",
+        "a": "Mbetemi pika jote e referencës edhe më pas. Na kontakton, flasim me klinikën dhe kirurgun dhe gjejmë bashkë zgjidhjen më të mirë."
+      },
+      {
+        "q": "Nuk flas mirë italisht ose shqip, a është problem?",
+        "a": "Jo. Konsulenti yt flet italisht, shqip dhe anglisht dhe të asiston gjatë gjithë rrugëtimit, edhe në klinikë."
+      }
+    ]
+  },
+  "final": {
+    "title": "Hapi i parë është një bisedë. *Pa detyrim.*",
+    "wa": "Na shkruaj në WhatsApp",
+    "call": "Telefono nga Italia"
+  },
+  "footer": {
+    "about": "Konsulencë dentare mes Italisë dhe Shqipërisë. 8 vjet përvojë, 180+ pacientë në muaj. Klinika partnere në Tiranë.",
+    "contacts": "Kontakte",
+    "links": "Lidhje",
+    "language": "Gjuha",
+    "waLabel": "WhatsApp",
+    "itLabel": "Itali",
+    "emailLabel": "Email",
+    "privacy": "Privatësia",
+    "cookie": "Cookie",
+    "rights": "Të gjitha të drejtat të rezervuara.",
+    "disclaimer": "Consulenza Dentale Albania është një shërbim konsulence dhe koordinimi, jo strukturë shëndetësore. Trajtimet kryhen nga klinikat partnere."
+  },
+  "floating": {
+    "tooltip": "Na shkruaj në WhatsApp",
+    "aria": "Hap bisedën në WhatsApp"
+  }
+}

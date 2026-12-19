@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Consulenza Dentale Albania | Dental consulting for treatment in Tirana",
+    "description": "Free consultation, a video call with the surgeon and 2 selected partner clinics in Tirana. 8 years of experience, 180+ patients a month.",
+    "ogLocale": "en_GB"
+  },
+  "brand": {
+    "line1": "Consulenza Dentale",
+    "line2": "Albania",
+    "tagline": "Your consultant for dental care in Albania"
+  },
+  "wa": {
+    "default": "Hello, I would like a free consultation for my smile.",
+    "treatment": "Hello, I would like a free assessment for: {treatment}.",
+    "video": "Hello, I would like to request a video consultation with the surgeon.",
+    "meeting": "Hello, I would like to arrange an in-person meeting in Italy.",
+    "subtitle": "We reply in English"
+  },
+  "topbar": {
+    "waLabel": "Message us on WhatsApp",
+    "callLabel": "Call us in Italy",
+    "info": "Free consultation · Reply within 24h",
+    "language": "Language"
+  },
+  "nav": {
+    "how": "How it works",
+    "clinics": "Partner clinics",
+    "treatments": "Treatments",
+    "video": "Video consultation",
+    "reviews": "Reviews",
+    "faq": "FAQ",
+    "cta": "Free consultation",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "home": "Back to top"
+  },
+  "hero": {
+    "title": "Your dental consultant for treatment in Albania, *with no risks and no surprises*",
+    "subtitle": "We assess your case, guide you to the right clinic among our selected partner clinics, and you talk directly with the surgeon on a video call before you travel.",
+    "ctaWa": "Free consultation on WhatsApp",
+    "ctaMeet": "Book a meeting in Italy",
+    "micro": "First consultation free, no strings attached",
+    "chips": [
+      "8 years of experience",
+      "180+ patients a month",
+      "2 selected partner clinics",
+      "Video call with the surgeon"
+    ],
+    "card1": "Video call with the surgeon before you travel",
+    "card2": "In-person meeting in Italy",
+    "imgAlt": "Dental consultation: a treatment plan explained calmly"
+  },
+  "why": {
+    "eyebrow": "Why work with a consultant",
+    "title": "Don't pick a clinic at random. *Pick the right one for you.*",
+    "text": "Every case is different. Our job is to listen, understand what you really need and put you in touch with the clinic and surgeon best suited to your case.",
+    "cards": [
+      {
+        "title": "One person you can rely on",
+        "text": "You have a consultant who speaks your language and stays with you from the first message until you are back home."
+      },
+      {
+        "title": "Selected, verified clinics",
+        "text": "We work with 2 partner clinics in Albania that we know closely: facilities, doctors, materials and results."
+      },
+      {
+        "title": "Decide with clarity",
+        "text": "Before you travel you meet the surgeon and receive the treatment plan and a written quote. No surprises."
+      }
+    ]
+  },
+  "numbers": {
+    "label": "Our numbers",
+    "items": [
+      {
+        "value": "8",
+        "label": "years of experience"
+      },
+      {
+        "value": "180+",
+        "label": "patients assisted every month"
+      },
+      {
+        "value": "2",
+        "label": "partner clinics in Albania"
+      },
+      {
+        "value": "3",
+        "label": "languages: Italian, Albanian, English"
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "How it works",
+    "title": "From your first message to a *dentist in Albania*, in 5 steps",
+    "text": "A clear path, with one person to rely on at every stage.",
+    "imgAlt": "Bright, modern dental practice",
+    "steps": [
+      {
+        "title": "You write to us",
+        "text": "Tell us what you would like to improve. If you have a panoramic X-ray or a few photos of your teeth, send them over: they help us understand your case."
+      },
+      {
+        "title": "Free consultation",
+        "text": "We meet you in person in Italy or online. We listen to your needs and answer all your questions."
+      },
+      {
+        "title": "Video call with the surgeon",
+        "text": "You speak directly with the surgeon at the chosen clinic, who reviews your case and explains the treatment plan."
+      },
+      {
+        "title": "Quote and planning",
+        "text": "You receive a written quote and we help you arrange travel, transfers and accommodation around your appointments."
+      },
+      {
+        "title": "Treatment and follow-up",
+        "text": "We look after you during treatment in Albania and after you return home."
+      }
+    ],
+    "cta": "Start with a free consultation"
+  },
+  "clinics": {
+    "eyebrow": "Dental clinic in Tirana",
+    "title": "Two partner clinics in Tirana, *chosen with care*",
+    "subtitle": "We don't work with just anyone. We only refer you to clinics we know personally.",
+    "city": "Tirana, Albania",
+    "partner": "Partner clinic",
+    "bullets": [
+      "Specialised in implantology and full-mouth rehabilitation",
+      "Surgeons with many years of experience",
+      "Materials and implants from recognised brands",
+      "Video consultation available before you travel"
+    ],
+    "note": "The right clinic depends on your case: we recommend one after the consultation.",
+    "imgAlt": "Treatment room at a partner dental clinic in Tirana"
+  },
+  "video": {
+    "badge": "What sets us apart",
+    "title": "Talk to the surgeon *before you book your trip*",
+    "text": "Before you travel we arrange a video call with the surgeon who will treat you. Ask anything you like about the treatment, the timing and the expected result. Travel only when you feel confident.",
+    "bullets": [
+      "Assessment of your case from X-rays and photos",
+      "A clear explanation of the treatment plan",
+      "Length of stay and number of trips",
+      "Your consultant joins the call and translates if needed"
+    ],
+    "cta": "Request a video consultation",
+    "imgAlt": "Video call on a laptop for a remote consultation"
+  },
+  "italy": {
+    "eyebrow": "Meeting in Italy",
+    "title": "Prefer to talk face to face? *We'll meet you in Italy.*",
+    "text": "We set up a meeting to get to know each other, look at your situation together and walk you through the whole process. Call or message us to find the right day.",
+    "call": "Call",
+    "wa": "Message us on WhatsApp",
+    "imgAlt": "Consultation table with coffee and documents"
+  },
+  "treatments": {
+    "eyebrow": "Treatments we can guide you on",
+    "title": "Dental implants in Albania, All-on-4 and *smile aesthetics*",
+    "text": "We help you understand which solution fits your case and which partner clinic is best suited.",
+    "ask": "Ask for an assessment",
+    "items": [
+      {
+        "name": "Dental implants",
+        "text": "Replace one or more teeth with stable implants."
+      },
+      {
+        "name": "All-on-4",
+        "text": "A full fixed arch on 4 implants."
+      },
+      {
+        "name": "All-on-6",
+        "text": "A full fixed arch on 6 implants, for extra stability."
+      },
+      {
+        "name": "Dental veneers",
+        "text": "Thin shells to improve the shape and colour of teeth."
+      },
+      {
+        "name": "Zirconia crowns",
+        "text": "Strong crowns with a natural look."
+      },
+      {
+        "name": "Dentures",
+        "text": "Fixed or removable solutions to chew comfortably again."
+      },
+      {
+        "name": "Bone grafting",
+        "text": "Rebuilding bone when needed before an implant."
+      },
+      {
+        "name": "Smile makeover",
+        "text": "Combined treatments for a balanced smile."
+      }
+    ],
+    "note": "Treatments are carried out by the partner clinics. The final cost depends on your case and is set out in the written quote."
+  },
+  "included": {
+    "eyebrow": "Dental tourism in Albania, made simple",
+    "title": "Everything you need, *with one point of contact*",
+    "items": [
+      "Free first consultation",
+      "Meeting in Italy or online",
+      "Video call with the surgeon",
+      "Choice of the clinic best suited to your case",
+      "Written quote before you travel",
+      "Support in your language throughout",
+      "Help with flights, transfers and accommodation",
+      "Follow-up after you return home"
+    ],
+    "cta": "Free consultation",
+    "wa": "Message us on WhatsApp",
+    "imgAlt1": "Dental chair in a clean, modern room",
+    "imgAlt2": "Dental model used to explain implant treatment",
+    "imgAlt3": "Close-up of a healthy smile"
+  },
+  "reviews": {
+    "eyebrow": "Reviews",
+    "title": "What the patients *we've assisted* say",
+    "rating": "4.9/5",
+    "ratingLabel": "Average rating",
+    "demoLabel": "Demo reviews: to be replaced with real reviews",
+    "placeholder": "Sample",
+    "videoTitle": "Video testimonials",
+    "videoPlaceholder": "Demo video",
+    "play": "Play video testimonial from"
+  },
+  "form": {
+    "badge": "Free consultation · No obligation",
+    "title": "Tell us about your case. *We'll get back to you.*",
+    "text": "Message us on WhatsApp or leave your number: your consultant will contact you to arrange the consultation.",
+    "checks": [
+      "Free first consultation",
+      "Video call with the surgeon",
+      "Written quote",
+      "Help with travel and accommodation"
+    ],
+    "cardTitle": "Your free consultation",
+    "q1": "Hi {name}, what would you like to improve?",
+    "q1Options": [
+      "One or more teeth",
+      "Full arch (All-on-4/6)",
+      "Veneers or crowns",
+      "I'm not sure yet"
+    ],
+    "prefix": "Country code",
+    "privacy": "I agree to my data being used to contact me.",
+    "privacyLink": "Read the privacy policy",
+    "submit": "Call me back",
+    "sending": "Sending...",
+    "errors": {
+      "name": "Please enter your name.",
+      "phone": "Please enter a valid phone number.",
+      "privacy": "Please accept the privacy policy to continue.",
+      "send": "Your request was not sent. Please try again shortly, or message us on"
+    },
+    "successTitle": "Thank you, {name}!",
+    "successText": "We'll contact you shortly.",
+    "successWa": "Want a faster reply? Message us on WhatsApp",
+    "again": "Send another request",
+    "waCta": "Message us on WhatsApp",
+    "or": "Or we can call you back",
+    "callPrompt": "Prefer to call?",
+    "progress": "Question {n} of {total}",
+    "qName": "What's your name?",
+    "qPhone": "What number can we reach you on?",
+    "next": "Next",
+    "back": "Back"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Common questions about *dental tourism in Albania*",
+    "items": [
+      {
+        "q": "Are you a clinic?",
+        "a": "No. We are a dental consulting service: we help you choose the right clinic and surgeon in Albania and stay with you throughout the process."
+      },
+      {
+        "q": "Is the first consultation really free?",
+        "a": "Yes. The first consultation, in person in Italy or online, is free and comes with no obligation. You decide if and when to go ahead."
+      },
+      {
+        "q": "Can I talk to the surgeon before I travel?",
+        "a": "Yes, and it matters a lot to us. We arrange a video call with the surgeon who will treat you, with your consultant there to translate if needed."
+      },
+      {
+        "q": "Where does the meeting in Italy take place?",
+        "a": "We agree on the place and day together, based on where you live and our availability. Call or message us and we'll find what works best."
+      },
+      {
+        "q": "How do you choose the right clinic for me?",
+        "a": "We look at your case, your needs and your preferences, then recommend the partner clinic and surgeon best suited to you. The final decision is always yours."
+      },
+      {
+        "q": "How long do I need to stay in Albania?",
+        "a": "It depends on the treatment. Some take just a few days; implants usually need two trips a few months apart. Timing and number of trips are explained before you travel."
+      },
+      {
+        "q": "How much can I save compared with Italy?",
+        "a": "Many patients spend less than in Italy, but savings vary from case to case. That's why we don't quote generic figures: you get a personal written quote before you decide."
+      },
+      {
+        "q": "Who helps with flights, transfers and accommodation?",
+        "a": "We do. We help you organise everything around your appointments: flight tips, airport transfers and accommodation near the clinic."
+      },
+      {
+        "q": "What if I have a problem after I get home?",
+        "a": "We remain your point of contact afterwards too. Get in touch, we speak with the clinic and the surgeon, and we find the right solution together."
+      },
+      {
+        "q": "I don't speak Albanian. Is that a problem?",
+        "a": "Not at all. Your consultant speaks Italian, Albanian and English and supports you throughout, including at the clinic."
+      }
+    ]
+  },
+  "final": {
+    "title": "The first step is a conversation. *No obligation.*",
+    "wa": "Message us on WhatsApp",
+    "call": "Call from Italy"
+  },
+  "footer": {
+    "about": "Dental consulting between Italy and Albania. 8 years of experience, 180+ patients a month. Partner clinics in Tirana.",
+    "contacts": "Contact",
+    "links": "Links",
+    "language": "Language",
+    "waLabel": "WhatsApp",
+    "itLabel": "Italy",
+    "emailLabel": "Email",
+    "privacy": "Privacy",
+    "cookie": "Cookies",
+    "rights": "All rights reserved.",
+    "disclaimer": "Consulenza Dentale Albania is a consulting and coordination service, not a healthcare provider. Treatments are carried out by the partner clinics."
+  },
+  "floating": {
+    "tooltip": "Message us on WhatsApp",
+    "aria": "Open WhatsApp chat"
+  }
+}

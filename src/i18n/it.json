@@ -1,0 +1,339 @@
+{
+  "meta": {
+    "title": "Consulenza Dentale Albania | Cure dentali a Tirana con consulente italiano",
+    "description": "Consulenza gratuita, videoconsulto con il chirurgo e 2 cliniche partner selezionate a Tirana. 8 anni di esperienza, 180+ pazienti al mese.",
+    "ogLocale": "it_IT"
+  },
+  "brand": {
+    "line1": "Consulenza Dentale",
+    "line2": "Albania",
+    "tagline": "Il tuo consulente per curarti in Albania"
+  },
+  "wa": {
+    "default": "Ciao, vorrei una consulenza gratuita per il mio sorriso.",
+    "treatment": "Ciao, vorrei una valutazione gratuita per: {treatment}.",
+    "video": "Ciao, vorrei richiedere un videoconsulto con il chirurgo.",
+    "meeting": "Ciao, vorrei fissare un incontro di persona in Italia.",
+    "subtitle": "Rispondiamo in italiano"
+  },
+  "topbar": {
+    "waLabel": "Scrivici su WhatsApp",
+    "callLabel": "Chiamaci dall'Italia",
+    "info": "Consulenza gratuita · Risposta entro 24h",
+    "language": "Lingua"
+  },
+  "nav": {
+    "how": "Come funziona",
+    "clinics": "Cliniche partner",
+    "treatments": "Trattamenti",
+    "video": "Videoconsulto",
+    "reviews": "Recensioni",
+    "faq": "FAQ",
+    "cta": "Consulenza gratuita",
+    "openMenu": "Apri il menu",
+    "closeMenu": "Chiudi il menu",
+    "home": "Torna all'inizio"
+  },
+  "hero": {
+    "title": "Il tuo consulente dentale per curarti in Albania, *senza rischi e senza sorprese*",
+    "subtitle": "Valutiamo il tuo caso, ti indirizziamo alla clinica giusta tra le nostre cliniche partner selezionate e parli direttamente con il chirurgo, in videochiamata, prima di partire.",
+    "ctaWa": "Consulenza gratuita su WhatsApp",
+    "ctaMeet": "Prenota un incontro in Italia",
+    "micro": "Prima consulenza gratuita e senza impegno",
+    "chips": [
+      "8 anni di esperienza",
+      "180+ pazienti al mese",
+      "2 cliniche partner selezionate",
+      "Videoconsulto con il chirurgo"
+    ],
+    "card1": "Videochiamata con il chirurgo prima della partenza",
+    "card2": "Incontro di persona in Italia",
+    "imgAlt": "Consulenza dentale: un piano di trattamento spiegato con calma"
+  },
+  "why": {
+    "eyebrow": "Perché affidarti a un consulente",
+    "title": "Non scegliere una clinica a caso. *Scegli quella giusta per te.*",
+    "text": "Ogni caso è diverso. Il nostro lavoro è ascoltarti, capire di cosa hai davvero bisogno e metterti in contatto con la clinica e il chirurgo più adatti al tuo caso.",
+    "cards": [
+      {
+        "title": "Una persona di riferimento",
+        "text": "Hai un consulente che parla la tua lingua e ti segue dal primo messaggio fino al ritorno a casa."
+      },
+      {
+        "title": "Cliniche selezionate e verificate",
+        "text": "Lavoriamo con 2 cliniche partner in Albania che conosciamo da vicino: strutture, medici, materiali e risultati."
+      },
+      {
+        "title": "Decidi con chiarezza",
+        "text": "Prima di partire conosci il chirurgo, il piano di trattamento e il preventivo scritto. Nessuna sorpresa."
+      }
+    ]
+  },
+  "numbers": {
+    "label": "I nostri numeri",
+    "items": [
+      {
+        "value": "8",
+        "label": "anni di esperienza"
+      },
+      {
+        "value": "180+",
+        "label": "pazienti seguiti ogni mese"
+      },
+      {
+        "value": "2",
+        "label": "cliniche partner in Albania"
+      },
+      {
+        "value": "3",
+        "label": "lingue: italiano, albanese, inglese"
+      }
+    ]
+  },
+  "how": {
+    "eyebrow": "Come funziona",
+    "title": "Dal primo messaggio al *dentista in Albania*, in 5 passi",
+    "text": "Un percorso chiaro, con una persona di riferimento in ogni fase.",
+    "imgAlt": "Studio dentistico moderno e luminoso",
+    "steps": [
+      {
+        "title": "Ci scrivi",
+        "text": "Raccontaci cosa vorresti migliorare. Se hai una radiografia panoramica o qualche foto dei denti, inviacela: ci aiuta a capire meglio il tuo caso."
+      },
+      {
+        "title": "Consulenza gratuita",
+        "text": "Ti incontriamo di persona in Italia oppure online. Ascoltiamo le tue esigenze e rispondiamo a tutte le tue domande."
+      },
+      {
+        "title": "Videoconsulto con il chirurgo",
+        "text": "Parli direttamente con il chirurgo della clinica scelta, che valuta il tuo caso e ti spiega il piano di trattamento."
+      },
+      {
+        "title": "Preventivo e organizzazione",
+        "text": "Ricevi il preventivo scritto e ti aiutiamo a organizzare viaggio, trasferimenti e alloggio in base agli appuntamenti."
+      },
+      {
+        "title": "Trattamento e follow-up",
+        "text": "Ti seguiamo durante le cure in Albania e anche dopo il rientro a casa."
+      }
+    ],
+    "cta": "Inizia con una consulenza gratuita"
+  },
+  "clinics": {
+    "eyebrow": "Clinica dentale a Tirana",
+    "title": "Due cliniche partner a Tirana, *scelte con cura*",
+    "subtitle": "Non lavoriamo con chiunque. Ti indirizziamo solo verso strutture che conosciamo personalmente.",
+    "city": "Tirana, Albania",
+    "partner": "Clinica partner",
+    "bullets": [
+      "Specializzata in implantologia e riabilitazioni complete",
+      "Chirurghi con esperienza pluriennale",
+      "Materiali e impianti di marchi riconosciuti",
+      "Possibilità di videoconsulto prima della partenza"
+    ],
+    "note": "La scelta della clinica dipende dal tuo caso: te la consigliamo dopo la consulenza.",
+    "imgAlt": "Sala di trattamento di una clinica dentale partner a Tirana"
+  },
+  "video": {
+    "badge": "Il nostro punto di forza",
+    "title": "Parla con il chirurgo *prima di prenotare il viaggio*",
+    "text": "Prima di partire organizziamo una videochiamata con il chirurgo che si occuperà di te. Puoi fare tutte le domande che vuoi sul trattamento, sui tempi e sul risultato atteso. Parti solo quando ti senti sicuro.",
+    "bullets": [
+      "Valutazione del tuo caso su radiografia e foto",
+      "Spiegazione chiara del piano di trattamento",
+      "Tempi di permanenza e numero di viaggi",
+      "Il consulente è presente durante la chiamata e traduce se necessario"
+    ],
+    "cta": "Richiedi il videoconsulto",
+    "imgAlt": "Videochiamata su laptop per un consulto a distanza"
+  },
+  "italy": {
+    "eyebrow": "Incontro in Italia",
+    "title": "Preferisci parlarne di persona? *Ti incontriamo in Italia.*",
+    "text": "Fissiamo un incontro per conoscerci, guardare insieme la tua situazione e spiegarti tutto il percorso. Chiamaci o scrivici per trovare il giorno giusto.",
+    "call": "Chiama",
+    "wa": "Scrivici su WhatsApp",
+    "imgAlt": "Tavolo per un incontro di consulenza con caffè e documenti"
+  },
+  "treatments": {
+    "eyebrow": "Trattamenti per cui ti orientiamo",
+    "title": "Impianti dentali in Albania, All-on-4 e *estetica del sorriso*",
+    "text": "Ti aiutiamo a capire quale soluzione è adatta al tuo caso e quale clinica partner è la più indicata.",
+    "ask": "Chiedi una valutazione",
+    "items": [
+      {
+        "name": "Implantologia",
+        "text": "Sostituzione di uno o più denti con impianti stabili."
+      },
+      {
+        "name": "All-on-4",
+        "text": "Arcata fissa completa su 4 impianti."
+      },
+      {
+        "name": "All-on-6",
+        "text": "Arcata fissa completa su 6 impianti, per più stabilità."
+      },
+      {
+        "name": "Faccette dentali",
+        "text": "Sottili lamine per migliorare forma e colore dei denti."
+      },
+      {
+        "name": "Corone in zirconio",
+        "text": "Corone resistenti e dall'aspetto naturale."
+      },
+      {
+        "name": "Protesi dentali",
+        "text": "Soluzioni fisse o mobili per tornare a masticare bene."
+      },
+      {
+        "name": "Innesto osseo",
+        "text": "Ricostruzione dell'osso quando serve prima dell'impianto."
+      },
+      {
+        "name": "Estetica del sorriso",
+        "text": "Interventi combinati per un sorriso armonioso."
+      }
+    ],
+    "note": "I trattamenti sono eseguiti dalle cliniche partner. Il costo finale dipende dal caso ed è indicato nel preventivo scritto."
+  },
+  "included": {
+    "eyebrow": "Turismo dentale in Albania, senza pensieri",
+    "title": "Tutto quello che ti serve, *in un unico punto di riferimento*",
+    "items": [
+      "Prima consulenza gratuita",
+      "Incontro in Italia o online",
+      "Videoconsulto con il chirurgo",
+      "Scelta della clinica più adatta al tuo caso",
+      "Preventivo scritto prima della partenza",
+      "Assistenza in italiano durante tutto il percorso",
+      "Aiuto per volo, trasferimenti e alloggio",
+      "Follow-up dopo il rientro a casa"
+    ],
+    "cta": "Consulenza gratuita",
+    "wa": "Scrivici su WhatsApp",
+    "imgAlt1": "Poltrona odontoiatrica in un ambiente pulito e moderno",
+    "imgAlt2": "Modello dentale per spiegare un trattamento implantare",
+    "imgAlt3": "Primo piano di un sorriso curato"
+  },
+  "reviews": {
+    "eyebrow": "Recensioni",
+    "title": "Cosa dicono i pazienti *che abbiamo seguito*",
+    "rating": "4,9/5",
+    "ratingLabel": "Valutazione media",
+    "demoLabel": "Recensioni demo: da sostituire con recensioni reali",
+    "placeholder": "Esempio",
+    "videoTitle": "Videotestimonianze",
+    "videoPlaceholder": "Video demo",
+    "play": "Riproduci la videotestimonianza di"
+  },
+  "form": {
+    "badge": "Consulenza gratuita · Senza impegno",
+    "title": "Raccontaci il tuo caso. *Ti rispondiamo noi.*",
+    "text": "Scrivici su WhatsApp oppure lasciaci il tuo numero: il tuo consulente ti ricontatta per fissare la consulenza.",
+    "checks": [
+      "Prima consulenza gratuita",
+      "Videoconsulto con il chirurgo",
+      "Preventivo scritto",
+      "Aiuto con viaggio e alloggio"
+    ],
+    "cardTitle": "La tua consulenza gratuita",
+    "q1": "Ciao {name}, cosa vorresti migliorare?",
+    "q1Options": [
+      "Uno o più denti",
+      "Arcata completa (All-on-4/6)",
+      "Faccette o corone",
+      "Non lo so ancora"
+    ],
+    "prefix": "Prefisso",
+    "privacy": "Acconsento al trattamento dei miei dati per essere ricontattato.",
+    "privacyLink": "Leggi l'informativa sulla privacy",
+    "submit": "Richiamatemi",
+    "sending": "Invio in corso...",
+    "errors": {
+      "name": "Inserisci il tuo nome.",
+      "phone": "Inserisci un numero di telefono valido.",
+      "privacy": "Per continuare devi accettare l'informativa sulla privacy.",
+      "send": "Invio non riuscito. Riprova tra poco, oppure scrivici su"
+    },
+    "successTitle": "Grazie, {name}!",
+    "successText": "Ti contatteremo a breve.",
+    "successWa": "Vuoi una risposta più veloce? Scrivici su WhatsApp",
+    "again": "Invia un'altra richiesta",
+    "waCta": "Scrivici su WhatsApp",
+    "or": "Oppure ti richiamiamo noi",
+    "callPrompt": "Preferisci telefonare?",
+    "progress": "Domanda {n} di {total}",
+    "qName": "Come ti chiami?",
+    "qPhone": "A quale numero possiamo contattarti?",
+    "next": "Avanti",
+    "back": "Indietro"
+  },
+  "faq": {
+    "eyebrow": "FAQ",
+    "title": "Domande frequenti sul *turismo dentale in Albania*",
+    "items": [
+      {
+        "q": "Siete una clinica?",
+        "a": "No. Siamo un servizio di consulenza dentale: ti aiutiamo a scegliere la clinica e il chirurgo giusti in Albania e ti accompagniamo in tutto il percorso."
+      },
+      {
+        "q": "La prima consulenza è davvero gratuita?",
+        "a": "Sì. La prima consulenza, di persona in Italia oppure online, è gratuita e senza impegno. Decidi tu se e quando proseguire."
+      },
+      {
+        "q": "Posso parlare con il chirurgo prima di partire?",
+        "a": "Sì, ed è uno dei punti a cui teniamo di più. Organizziamo una videochiamata con il chirurgo che si occuperà di te, con il consulente presente per tradurre se serve."
+      },
+      {
+        "q": "Dove si fa l'incontro in Italia?",
+        "a": "Concordiamo insieme luogo e giorno in base a dove vivi e alla nostra disponibilità. Chiamaci o scrivici e troviamo la soluzione più comoda."
+      },
+      {
+        "q": "Come scegliete la clinica giusta per me?",
+        "a": "Valutiamo il tuo caso, le tue esigenze e le tue preferenze. Poi ti consigliamo la clinica partner e il chirurgo più adatti. La decisione finale resta sempre tua."
+      },
+      {
+        "q": "Quanto tempo devo restare in Albania?",
+        "a": "Dipende dal trattamento. Per alcuni bastano pochi giorni, per gli impianti di solito servono due viaggi a distanza di qualche mese. Tempi e numero di viaggi ti vengono spiegati prima di partire."
+      },
+      {
+        "q": "Quanto posso risparmiare rispetto all'Italia?",
+        "a": "Molti pazienti spendono meno che in Italia, ma il risparmio varia da caso a caso. Per questo non diamo cifre generiche: ricevi un preventivo scritto e personale prima di decidere."
+      },
+      {
+        "q": "Chi mi aiuta con volo, trasferimenti e alloggio?",
+        "a": "Ti aiutiamo noi a organizzare tutto in base agli appuntamenti: consigli sui voli, trasferimenti dall'aeroporto e alloggio vicino alla clinica."
+      },
+      {
+        "q": "Cosa succede se ho un problema dopo il rientro?",
+        "a": "Restiamo il tuo punto di riferimento anche dopo. Ci contatti, sentiamo la clinica e il chirurgo e troviamo insieme la soluzione più adatta."
+      },
+      {
+        "q": "Non parlo albanese, è un problema?",
+        "a": "No. Il tuo consulente parla italiano, albanese e inglese e ti assiste durante tutto il percorso, anche in clinica."
+      }
+    ]
+  },
+  "final": {
+    "title": "Il primo passo è una conversazione. *Senza impegno.*",
+    "wa": "Scrivici su WhatsApp",
+    "call": "Chiama dall'Italia"
+  },
+  "footer": {
+    "about": "Consulenza dentale tra Italia e Albania. 8 anni di esperienza, 180+ pazienti al mese. Cliniche partner a Tirana.",
+    "contacts": "Contatti",
+    "links": "Link",
+    "language": "Lingua",
+    "waLabel": "WhatsApp",
+    "itLabel": "Italia",
+    "emailLabel": "Email",
+    "privacy": "Privacy",
+    "cookie": "Cookie",
+    "rights": "Tutti i diritti riservati.",
+    "disclaimer": "Consulenza Dentale Albania è un servizio di consulenza e coordinamento, non una struttura sanitaria. I trattamenti sono eseguiti dalle cliniche partner."
+  },
+  "floating": {
+    "tooltip": "Scrivici su WhatsApp",
+    "aria": "Apri la chat WhatsApp"
+  }
+}
