@@ -26,9 +26,16 @@ export const contacts = {
 export const unsplash = (id, w = 1200, h) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=75`;
 
+// HERO VIDEO: files in public/video, silent and cut to loop without a jump.
+// 'wide' (1920x1080) fills the hero on tablet and laptop; 'phone' is the small banner above the text.
+// Source: Pexels 6763242 (free to use, also commercially).
+export const heroVideo = {
+  src: (size) => `/video/hero-${size}.mp4`,
+  poster: (size) => `/video/hero-${size}.jpg`,
+};
+
 // IMAGES (Unsplash IDs). Swap an ID to change a picture.
 export const images = {
-  hero: '1588776814546-1ffcf47267a5', // dentist explaining an X-ray on screen
   how: '1629909613654-28e377c37b09', // bright modern clinic interior
   video: '1516321318423-f06f85e504b3', // laptop video call
   italy: '1495474472287-4d71bcdd2085', // coffee meeting

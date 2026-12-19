@@ -48,7 +48,8 @@
     ],
     "card1": "Video call with the surgeon before you travel",
     "card2": "In-person meeting in Italy",
-    "imgAlt": "Dental consultation: a treatment plan explained calmly"
+    "pause": "Pause the video",
+    "play": "Play the video"
   },
   "why": {
     "eyebrow": "Why work with a consultant",

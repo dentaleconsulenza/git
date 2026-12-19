@@ -48,7 +48,8 @@
     ],
     "card1": "Videochiamata con il chirurgo prima della partenza",
     "card2": "Incontro di persona in Italia",
-    "imgAlt": "Consulenza dentale: un piano di trattamento spiegato con calma"
+    "pause": "Metti in pausa il video",
+    "play": "Riproduci il video"
   },
   "why": {
     "eyebrow": "Perché affidarti a un consulente",

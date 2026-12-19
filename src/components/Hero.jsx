@@ -1,67 +1,109 @@
-import { ArrowRight, Award, Building2, CheckCircle2, Handshake, Users, Video } from 'lucide-react';
+import { useRef, useState } from 'react';
+import { ArrowRight, Award, Building2, CheckCircle2, Handshake, Pause, Play, Users, Video } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
-import { images } from '../data/site.js';
-import { Button, Img, Rich, WaButton } from './ui.jsx';
+import { heroVideo } from '../data/site.js';
+import { Button, Rich, WaButton } from './ui.jsx';
 
 const CHIP_ICONS = [Award, Users, Building2, Video];
+
+/** Still picture only for people who asked for less motion or to save data. */
+const allowVideo = () =>
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
+
+function BackgroundVideo() {
+  const { t } = useI18n();
+  const [size] = useState(() => (window.matchMedia('(min-width: 768px)').matches ? 'wide' : 'phone'));
+  const [enabled] = useState(allowVideo);
+  const [started, setStarted] = useState(false);
+  const [paused, setPaused] = useState(false);
+  const ref = useRef(null);
+
+  const toggle = () => {
+    const v = ref.current;
+    if (!v) return;
+    if (v.paused) v.play().catch(() => {});
+    else v.pause();
+  };
+
+  return (
+    <div className="relative aspect-[16/10] w-full md:absolute md:inset-0 md:aspect-auto">
+      <div aria-hidden="true" className="absolute inset-0">
+        <img src={heroVideo.poster(size)} alt="" fetchPriority="high" className="h-full w-full object-cover md:object-[50%_60%]" />
+        {enabled && (
+          <video
+            ref={ref}
+            src={heroVideo.src(size)}
+            autoPlay muted loop playsInline preload="auto" tabIndex={-1}
+            onPlaying={() => { setStarted(true); setPaused(false); }}
+            onPause={() => setPaused(true)}
+            className={`absolute inset-0 h-full w-full object-cover md:object-[50%_60%] ${started ? '' : 'opacity-0'}`}
+          />
+        )}
+        {/* Petrol veil behind the text; on phones the text sits below the video instead */}
+        <div className="absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-petrol to-petrol/0 md:hidden" />
+        <div className="absolute inset-0 hidden bg-gradient-to-r from-petrol/95 from-25% via-petrol/75 via-60% to-petrol/20 md:block lg:from-15% lg:via-50% lg:to-petrol/0 lg:to-80%" />
+      </div>
+      {started && (
+        <button
+          type="button" onClick={toggle} aria-label={paused ? t('hero.play') : t('hero.pause')}
+          className="absolute right-3 top-3 z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol/60 text-white hover:bg-petrol sm:right-6 sm:top-6"
+        >
+          {paused ? <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
+        </button>
+      )}
+    </div>
+  );
+}
 
 export default function Hero() {
   const { t, waLink } = useI18n();
   const chips = t('hero.chips');
+  const cards = [[Video, t('hero.card1')], [Handshake, t('hero.card2')]];
 
   return (
-    <section id="top" className="relative overflow-hidden bg-gradient-to-b from-mint/70 via-white to-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -right-40 -top-40 h-[520px] w-[520px] rounded-full bg-mint blur-3xl" />
-      <div className="container-x relative grid items-center gap-12 py-12 sm:py-16 lg:grid-cols-[1.05fr_1fr] lg:gap-16 lg:py-20">
-        <div>
-          <h1 className="text-[2.15rem] leading-[1.15] sm:text-5xl lg:text-[3.35rem]">
-            <Rich text={t('hero.title')} />
+    <section id="top" className="relative isolate overflow-hidden bg-petrol text-white">
+      <BackgroundVideo />
+      <div className="container-x relative grid gap-10 pb-12 pt-5 md:py-20 lg:min-h-[640px] lg:grid-cols-[1.25fr_1fr] lg:gap-16 lg:py-24">
+        <div className="self-center">
+          <h1 className="text-[2.1rem] !text-white sm:text-5xl lg:text-[3.6rem]">
+            <Rich text={t('hero.title')} highlightClass="text-[#7FDCCF]" />
           </h1>
-          <p className="mt-5 max-w-xl text-lg text-muted">{t('hero.subtitle')}</p>
+          <p className="mt-5 max-w-xl text-lg text-white/90">{t('hero.subtitle')}</p>
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <WaButton href={waLink()} label={t('hero.ctaWa')} sub={t('wa.subtitle')} size="lg" />
-            <Button href="#consulenza" variant="outline" size="lg">
+            <Button href="#consulenza" variant="white" size="lg">
               {t('hero.ctaMeet')} <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </Button>
           </div>
-          <p className="mt-4 flex items-center gap-2 text-sm font-medium text-petrol">
-            <CheckCircle2 className="h-4 w-4 text-teal" aria-hidden="true" />
+          <p className="mt-4 flex items-center gap-2 text-[15px] font-medium text-white">
+            <CheckCircle2 className="h-4 w-4 shrink-0 text-[#7FDCCF]" aria-hidden="true" />
             {t('hero.micro')}
           </p>
 
-          <ul className="mt-8 grid grid-cols-2 gap-2.5 sm:flex sm:flex-wrap">
+          <ul className="mt-9 grid gap-x-7 gap-y-3 border-t border-white/25 pt-6 text-[15px] font-medium text-white sm:grid-cols-2">
             {chips.map((chip, i) => {
               const Icon = CHIP_ICONS[i];
               return (
-                <li key={chip} className="flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-2 text-[13px] font-medium text-petrol shadow-sm">
-                  <Icon className="h-4 w-4 shrink-0 text-teal" aria-hidden="true" />
-                  <span>{chip}</span>
+                <li key={chip} className="flex items-center gap-2.5">
+                  <Icon className="h-5 w-5 shrink-0 text-[#7FDCCF]" aria-hidden="true" />
+                  {chip}
                 </li>
               );
             })}
           </ul>
         </div>
 
-        <div className="relative mx-auto w-full max-w-xl lg:max-w-none">
-          <div aria-hidden="true" className="absolute -inset-4 -z-0 rounded-[2.5rem] bg-teal/10 rotate-2" />
-          <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
-            <Img id={images.hero} alt={t('hero.imgAlt')} w={1100} h={1000} eager className="aspect-[11/10] w-full" />
-          </div>
-
-          <div className="absolute -left-2 top-4 flex max-w-[200px] items-center gap-2.5 rounded-2xl border border-line bg-white/95 p-2.5 sm:max-w-[250px] sm:gap-3 sm:p-3.5 shadow-lift backdrop-blur sm:-left-8 sm:top-10">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 sm:rounded-xl bg-teal text-white">
-              <Video className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-xs font-semibold leading-snug text-petrol sm:text-sm">{t('hero.card1')}</span>
-          </div>
-          <div className="absolute -right-1 bottom-4 flex max-w-[190px] items-center gap-2.5 rounded-2xl border border-line bg-white/95 p-2.5 sm:max-w-[240px] sm:gap-3 sm:p-3.5 shadow-lift backdrop-blur sm:-right-6 sm:bottom-10">
-            <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg sm:h-10 sm:w-10 sm:rounded-xl bg-mint text-teal">
-              <Handshake className="h-5 w-5" aria-hidden="true" />
-            </span>
-            <span className="text-xs font-semibold leading-snug text-petrol sm:text-sm">{t('hero.card2')}</span>
-          </div>
-        </div>
+        <ul className="hidden self-end justify-self-end lg:mr-14 lg:grid lg:gap-3 2xl:mr-0">
+          {cards.map(([Icon, text]) => (
+            <li key={text} className="flex w-[290px] items-center gap-3.5 rounded-2xl bg-white p-4 shadow-lift">
+              <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-mint text-teal-hover">
+                <Icon className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <span className="text-[15px] font-semibold leading-snug text-petrol">{text}</span>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
