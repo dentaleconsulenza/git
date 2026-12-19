@@ -116,7 +116,7 @@ export default function LeadForm() {
   };
 
   const name = values.name.trim();
-  const questionCls = 'block font-serif text-xl font-bold leading-snug text-petrol focus:outline-none';
+  const questionCls = 'block font-display tracking-tight text-xl font-bold leading-snug text-petrol focus:outline-none';
 
   return (
     <section id="consulenza" className="section relative overflow-hidden bg-petrol text-white">

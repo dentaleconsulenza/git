@@ -106,7 +106,7 @@ export function Footer() {
       <div className="container-x grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_0.8fr_0.8fr]">
         <div>
           <Logo dark />
-          <p className="mt-3 font-serif text-lg text-white">{t('brand.tagline')}</p>
+          <p className="mt-3 font-display tracking-tight text-lg text-white">{t('brand.tagline')}</p>
           <p className="mt-2 max-w-sm text-sm">
             {brand.name} · {t('footer.about')}
           </p>

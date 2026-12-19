@@ -10,7 +10,7 @@ export function Logo({ dark = false }) {
   return (
     <a href="#top" className="flex items-center gap-2.5" aria-label={`${t('brand.line1')} ${t('brand.line2')}, ${t('nav.home')}`}>
       <span className="flex flex-col leading-none">
-        <span className={`whitespace-nowrap font-serif text-[1.15rem] font-bold sm:text-[1.3rem] ${dark ? 'text-white' : 'text-petrol'}`}>
+        <span className={`whitespace-nowrap font-display tracking-tight text-[1.15rem] font-bold sm:text-[1.3rem] ${dark ? 'text-white' : 'text-petrol'}`}>
           {t('brand.line1')}
         </span>
         <span className={`mt-1 text-[0.68rem] font-semibold uppercase tracking-[2px] sm:text-xs ${dark ? 'text-[#5FC9BB]' : 'text-teal'}`}>

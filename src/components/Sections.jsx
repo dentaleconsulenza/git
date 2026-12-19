@@ -46,7 +46,7 @@ export function Numbers() {
         <ul className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
           {items.map((it, i) => (
             <Reveal as="li" key={it.label} delay={i * 80} className="px-4 text-center">
-              <div className="font-serif text-5xl font-bold text-[#5FC9BB] sm:text-6xl">
+              <div className="font-display tracking-tight text-5xl font-bold text-[#5FC9BB] sm:text-6xl">
                 {it.value}
               </div>
               <p className="mx-auto mt-2 max-w-[14rem] text-[15px] text-white/80">{it.label}</p>
@@ -82,7 +82,7 @@ export function HowItWorks() {
               <span aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-px bg-teal/30" />
               {steps.map((s, i) => (
                 <Reveal as="li" key={s.title} delay={i * 80} className="relative flex gap-5 pb-8 last:pb-0">
-                  <span className="relative z-10 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-mint bg-teal font-serif text-lg font-bold text-white shadow-soft">
+                  <span className="relative z-10 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-mint bg-teal font-display tracking-tight text-lg font-bold text-white shadow-soft">
                     {String(i + 1).padStart(2, '0')}
                   </span>
                   <div className="card flex-1 p-5">

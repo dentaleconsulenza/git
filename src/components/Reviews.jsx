@@ -22,7 +22,7 @@ export default function Reviews() {
 
         <Reveal className="mt-8 flex flex-col items-center gap-3">
           <div className="flex items-center gap-4 rounded-full border border-line bg-white px-5 py-2.5 shadow-soft">
-            <span className="font-serif text-2xl font-bold text-petrol">{t('reviews.rating')}</span>
+            <span className="font-display tracking-tight text-2xl font-bold text-petrol">{t('reviews.rating')}</span>
             <Stars className="h-5 w-5" />
             <span className="text-sm text-muted">{t('reviews.ratingLabel')}</span>
           </div>

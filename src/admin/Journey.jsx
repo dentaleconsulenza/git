@@ -3,7 +3,7 @@ import { Check, Plus, RotateCcw, X } from 'lucide-react';
 import {
   APPOINTMENT_TYPES, CLINICS, STEPS, isoDay, markContacted, saveAppointment, savePlan, saveQuote, setOutcome, updateContact,
 } from './store.js';
-import { STATUS_STYLE, btnLight, btnPrimary, fieldCls, fmtDate, fmtMoney, labelCls } from './ui.jsx';
+import { STATUS_DOT, btnLight, btnPrimary, fieldCls, fmtDate, fmtMoney, labelCls } from './ui.jsx';
 
 /** One line describing what is known about a step. Also used by the history. */
 export function stepInfo(type, data, t, locale) {
@@ -52,15 +52,15 @@ export default function Journey({ c, t, locale }) {
                 {done ? <Check className="h-[18px] w-[18px]" strokeWidth={3} aria-hidden="true" /> : <Plus className="h-4 w-4" aria-hidden="true" />}
               </span>
               <span className="min-w-0 flex-1">
-                <span className={`block text-base ${done ? 'font-bold text-petrol' : 'font-medium text-ink'}`}>{t.step[s]}</span>
+                <span className={`block text-base ${done ? 'font-semibold text-petrol' : 'font-medium text-ink'}`}>{t.step[s]}</span>
                 {(info[s] || !done) && (
                   <span className={`block text-[15px] ${done ? 'text-ink' : 'text-muted'}`}>{info[s] || t.stepHint[s]}</span>
                 )}
               </span>
             </>
           );
-          const rowCls = `relative flex min-h-[60px] w-full items-center gap-3.5 rounded-xl px-2.5 py-2 text-left ${
-            on ? STATUS_STYLE[s] : isNext ? 'ring-2 ring-inset ring-teal/50' : ''
+          const rowCls = `relative flex min-h-[60px] w-full items-center gap-3.5 rounded-lg px-2.5 py-2 text-left ${
+            on ? 'bg-mint' : isNext ? 'ring-1 ring-inset ring-petrol/30' : ''
           }`;
           return (
             <li key={s} className="relative">
@@ -78,7 +78,7 @@ export default function Journey({ c, t, locale }) {
                 </button>
               )}
               {expanded && (
-                <div className="relative z-10 my-2 rounded-2xl bg-mint p-4">
+                <div className="relative z-10 my-2 rounded-xl border border-line bg-[#F6FAF9] p-4">
                   {s === 'contacted' && (
                     <div className="grid grid-cols-2 gap-2">
                       <button type="button" onClick={close} className={btnLight}>{t.cancel}</button>
@@ -97,8 +97,8 @@ export default function Journey({ c, t, locale }) {
 
       <div className="mt-4 border-t border-line pt-4">
         {c.outcome ? (
-          <div className={`flex items-center justify-between gap-3 rounded-xl px-4 py-2 ${STATUS_STYLE[c.outcome]}`}>
-            <span className="text-base font-bold">{t.status[c.outcome]}</span>
+          <div className={`flex items-center justify-between gap-3 rounded-lg bg-mint px-4 py-2 text-petrol`}>
+            <span className="inline-flex items-center gap-2.5 text-base font-semibold"><span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${STATUS_DOT[c.outcome]}`} />{t.status[c.outcome]}</span>
             <button type="button" onClick={() => setOutcome(c.id, null)} className="inline-flex min-h-11 items-center gap-2 text-[15px] font-semibold underline underline-offset-4">
               <RotateCcw className="h-4 w-4" aria-hidden="true" /> {t.reopen}
             </button>
@@ -120,7 +120,7 @@ export default function Journey({ c, t, locale }) {
 
 function Remove({ t, onClick }) {
   return (
-    <button type="button" onClick={onClick} className="min-h-12 rounded-xl px-3 text-base font-semibold text-red-700 hover:bg-white">{t.removeStep}</button>
+    <button type="button" onClick={onClick} className="min-h-12 rounded-lg px-3 text-base font-semibold text-red-700 hover:bg-white">{t.removeStep}</button>
   );
 }
 
@@ -149,7 +149,7 @@ function ConsultForm({ c, t, onClose }) {
       <div role="group" aria-label={t.step.consult} className="grid gap-2">
         {APPOINTMENT_TYPES.map((k) => (
           <button key={k} type="button" aria-pressed={v.type === k} onClick={() => setV({ ...v, type: k })}
-            className={`min-h-12 rounded-xl border px-4 text-left text-base font-semibold ${v.type === k ? 'border-petrol bg-petrol text-white' : 'border-petrol/20 bg-white text-petrol'}`}>
+            className={`min-h-12 rounded-lg border px-4 text-left text-base font-semibold ${v.type === k ? 'border-petrol bg-petrol text-white' : 'border-petrol/20 bg-white text-petrol'}`}>
             {t.appointment[k]}
           </button>
         ))}

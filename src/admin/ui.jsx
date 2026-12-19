@@ -4,26 +4,26 @@ import { WhatsAppIcon } from '../components/icons.jsx';
 import { phonePrefixes } from '../data/site.js';
 import { CLINICS, LANGUAGES, SOURCES, TREATMENTS, fullNumber, isoDay, logContact, plusDays } from './store.js';
 
-/** One colour per stage, used by badges, avatars and filters. */
-export const STATUS_STYLE = {
-  new: 'bg-sky-100 text-sky-900',
-  contacted: 'bg-indigo-100 text-indigo-900',
-  consult: 'bg-violet-100 text-violet-900',
-  quote: 'bg-amber-100 text-amber-900',
-  treatment: 'bg-emerald-100 text-emerald-900',
-  done: 'bg-slate-200 text-slate-800',
-  lost: 'bg-rose-100 text-rose-900',
+/** One colour per stage: a small dot next to its name. */
+export const STATUS_DOT = {
+  new: 'bg-[#E9A23B]',
+  contacted: 'bg-[#7CC4B9]',
+  consult: 'bg-teal',
+  quote: 'bg-[#1F7A6F]',
+  treatment: 'bg-petrol',
+  done: 'bg-[#9DB0B1]',
+  lost: 'bg-[#C9574B]',
 };
 
 // Touch-friendly controls: at least 48px tall.
 const btn =
-  'inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-center text-base font-semibold leading-tight transition-colors';
+  'inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-4 py-2.5 text-center text-base font-semibold leading-tight transition-colors';
 export const btnPrimary = `${btn} bg-petrol text-white hover:bg-petrol-700`;
 export const btnLight = `${btn} border border-petrol/20 bg-white text-petrol hover:border-petrol/50 hover:bg-mint`;
 export const btnWa = `${btn} bg-wa-text text-white hover:bg-[#15622A]`;
 
 export const fieldCls =
-  'min-h-12 w-full min-w-0 rounded-xl border border-petrol/25 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-petrol focus:outline-none focus:ring-4 focus:ring-teal/20';
+  'min-h-12 w-full min-w-0 rounded-lg border border-petrol/25 bg-white px-3.5 py-2.5 text-base text-ink placeholder:text-muted focus:border-petrol focus:outline-none focus:ring-4 focus:ring-teal/20';
 export const labelCls = 'mb-1.5 block text-[15px] font-semibold text-petrol';
 
 export const isOpen = (c) => !c.outcome;
@@ -56,16 +56,27 @@ export function dayText(day, t, locale) {
 
 export function StatusBadge({ status, t }) {
   return (
-    <span className={`inline-block whitespace-nowrap rounded-full px-3 py-1 text-sm font-semibold ${STATUS_STYLE[status]}`}>
+    <span className="inline-flex items-center gap-2 whitespace-nowrap text-[15px] font-medium text-ink">
+      <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${STATUS_DOT[status]}`} />
       {t.status[status]}
     </span>
   );
 }
 
+// Initials on one of a few geometric shapes; a person always keeps the same one.
+const SHAPES = [
+  'rounded-full bg-petrol text-white',
+  'rounded-full rounded-br-none bg-[#CFE8E3] text-petrol',
+  'rounded-t-full rounded-b-lg bg-[#F6DDB0] text-petrol',
+  'rounded-lg rounded-tl-full bg-[#1F7A6F] text-white',
+  'rounded-full rounded-tl-none bg-[#9AD1C7] text-petrol',
+];
+
 export function Avatar({ c, className = 'h-12 w-12 text-base' }) {
   const initials = c.name.split(/\s+/).filter(Boolean).slice(0, 2).map((w) => w[0].toUpperCase()).join('');
+  const shape = SHAPES[[...c.name].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7) % SHAPES.length];
   return (
-    <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center rounded-full font-bold ${STATUS_STYLE[c.status]} ${className}`}>
+    <span aria-hidden="true" className={`inline-flex shrink-0 items-center justify-center font-semibold tracking-tight ${shape} ${className}`}>
       {initials}
     </span>
   );
@@ -95,8 +106,8 @@ export function WaLink({ c, t, text, label, className = btnWa }) {
 export function WhenPicker({ t, onPick, onCancel, id }) {
   const [date, setDate] = useState('');
   return (
-    <div className="rounded-2xl bg-mint p-4">
-      <p className="text-base font-bold text-petrol">{t.again}</p>
+    <div className="rounded-xl bg-mint p-4">
+      <p className="text-base font-semibold text-petrol">{t.again}</p>
       <div className="mt-3 grid grid-cols-2 gap-2">
         <button type="button" onClick={() => onPick(plusDays(1))} className={btnLight}>{t.when.tomorrow}</button>
         <button type="button" onClick={() => onPick(plusDays(3))} className={btnLight}>{t.when.days3}</button>

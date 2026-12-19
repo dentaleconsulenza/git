@@ -14,8 +14,8 @@
   --color-muted: #5F7173;
   --color-line: #DCEBE8;
 
-  --font-serif: "Philosopher", Georgia, serif;
-  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-display: "Host Grotesk", system-ui, sans-serif;
+  --font-sans: "Host Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   --shadow-soft: 0 10px 30px -12px rgba(15, 59, 61, 0.18);
   --shadow-lift: 0 18px 40px -16px rgba(15, 59, 61, 0.28);
@@ -33,9 +33,11 @@
     line-height: 1.7;
   }
   h1, h2, h3 {
-    @apply font-serif text-petrol;
-    line-height: 1.2;
-    font-weight: 700;
+    @apply font-display text-petrol;
+    line-height: 1.12;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
   }
   :focus-visible {
     outline: 3px solid var(--color-teal);

@@ -1,10 +1,11 @@
 import { useState } from 'react';
 import { ChevronRight, Download, Search } from 'lucide-react';
-import { SOURCES, STATUSES, TREATMENTS, fullNumber, isoDay, markContacted } from './store.js';
+import { images, unsplash } from '../data/site.js';
+import { SOURCES, STATUSES, STEPS, TREATMENTS, fullNumber, isoDay, markContacted } from './store.js';
 import { stepInfo } from './Journey.jsx';
 import {
-  Avatar, CallLink, STATUS_STYLE, StatusBadge, WaLink, WhenPicker,
-  btnLight, btnPrimary, btnWa, dayText, fieldCls, fmtDate, isDue, isOpen,
+  Avatar, CallLink, STATUS_DOT, StatusBadge, WaLink, WhenPicker,
+  btnLight, dayText, fmtMoney, fieldCls, fmtDate, isDue, isOpen,
 } from './ui.jsx';
 
 export const NO_FILTERS = { query: '', status: 'all', treatment: '', source: '' };
@@ -47,46 +48,98 @@ function exportCsv(list, t, locale) {
 function When({ c, t, locale }) {
   if (!isOpen(c) || !c.followUp) return null;
   return (
-    <span className={`text-[15px] ${isDue(c) ? 'font-bold text-red-700' : 'text-ink'}`}>{dayText(c.followUp, t, locale)}</span>
+    <span className={`text-[15px] ${isDue(c) ? 'font-semibold text-[#B3402F]' : 'text-ink'}`}>{dayText(c.followUp, t, locale)}</span>
   );
 }
 
 /* ---------- Today ---------- */
 
+/** Geometric composition next to the greeting. Decorative. */
+function Shapes() {
+  const photo = (id, pos) => ({ backgroundImage: `url(${unsplash(id, 420, 420)})`, backgroundPosition: pos });
+  return (
+    <div aria-hidden="true" className="grid w-full grid-cols-4 md:w-[272px] lg:w-[400px]">
+      <span className="aspect-square rounded-tl-full bg-[#CFE8E3]" />
+      <span className="aspect-square rounded-full bg-cover" style={photo(images.includedSmile, 'center')} />
+      <span className="aspect-square rounded-t-full bg-petrol" />
+      <span className="aspect-square rounded-br-full bg-[#F6DDB0]" />
+      <span className="col-span-2 aspect-[2/1] rounded-full bg-cover" style={photo(images.how, 'center 60%')} />
+      <span className="aspect-square rounded-full bg-teal" />
+      <span className="aspect-square rounded-tr-full bg-mint" />
+    </div>
+  );
+}
+
+// From light to dark along the path.
+const STEP_FILL = ['bg-mint text-petrol', 'bg-[#CFE8E3] text-petrol', 'bg-[#9AD1C7] text-petrol', 'bg-[#1F7A6F] text-white', 'bg-petrol text-white'];
+
+/** How many patients are at each step, and what the open quotes are worth. */
+function Pipeline({ contacts, t, showList }) {
+  const pending = contacts.filter((c) => c.status === 'quote').reduce((sum, c) => sum + (c.quote?.amount || 0), 0);
+  return (
+    <section>
+      <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+        <h2 className="text-3xl">{t.pipeline}</h2>
+        {pending > 0 && (
+          <p className="text-base text-muted">{t.pendingQuotes} <span className="font-semibold text-petrol">{fmtMoney(pending)}</span></p>
+        )}
+      </div>
+      <ol className="mt-5 grid overflow-hidden rounded-xl md:grid-cols-5">
+        {STEPS.map((s, i) => (
+          <li key={s}>
+            <button
+              type="button" onClick={() => showList(s)}
+              className={`flex w-full items-center justify-between px-5 py-3 text-left transition-[filter] hover:brightness-95 md:min-h-32 md:flex-col md:items-start md:px-4 md:py-4 lg:px-5 ${STEP_FILL[i]}`}
+            >
+              <span className="order-2 text-3xl font-semibold leading-none tracking-tight md:order-1 md:text-5xl">{contacts.filter((c) => c.status === s).length}</span>
+              <span className="order-1 text-base font-medium md:order-2">{t.status[s]}</span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </section>
+  );
+}
+
 /** One person to contact today: call or write, then say when to try again. */
-function TodayCard({ c, t, locale }) {
+function TodayRow({ c, t, locale }) {
   const [asking, setAsking] = useState(false);
   const visitToday = c.appointment?.date === isoDay();
+  const late = c.followUp < isoDay();
   return (
-    <li className="flex flex-col rounded-3xl border border-line bg-white p-5 shadow-soft">
-      <button type="button" onClick={() => go(`c/${c.id}`)} className="flex w-full items-center gap-3 rounded-xl text-left">
-        <Avatar c={c} className="h-13 w-13 text-lg" />
+    <li className="py-6 first:pt-0 last:pb-0">
+      <button type="button" onClick={() => go(`c/${c.id}`)} className="group flex w-full items-center gap-4 rounded-lg text-left">
+        <Avatar c={c} className="h-16 w-16 text-xl" />
         <span className="min-w-0 flex-1">
-          <span className="block break-words font-serif text-xl font-bold leading-tight text-petrol">{c.name}</span>
-          <span className="mt-0.5 block whitespace-nowrap text-base text-ink">{c.prefix} {c.phone}</span>
+          <span className="block break-words text-2xl font-semibold leading-tight tracking-tight text-petrol group-hover:underline group-hover:decoration-2 group-hover:underline-offset-4">{c.name}</span>
+          <span className="mt-1 block text-base text-ink">{c.prefix} {c.phone}</span>
         </span>
-        <ChevronRight className="-mr-1.5 h-6 w-6 shrink-0 text-petrol/50" aria-hidden="true" />
+        <span className="hidden flex-col items-end gap-1 sm:flex">
+          <StatusBadge status={c.status} t={t} />
+          {late && <span className="text-[15px] font-semibold text-[#B3402F]">{dayText(c.followUp, t, locale)}</span>}
+        </span>
+        <ChevronRight className="h-6 w-6 shrink-0 text-petrol" aria-hidden="true" />
       </button>
-      <div className="mt-3.5 flex flex-wrap items-center gap-2">
-        <StatusBadge status={c.status} t={t} />
-        {c.followUp < isoDay() && <span className="text-sm font-semibold text-red-700">{dayText(c.followUp, t, locale)}</span>}
-      </div>
-      {visitToday && (
-        <p className="mt-2.5 rounded-xl bg-violet-100 px-3 py-2 text-base font-semibold text-violet-900">{stepInfo('consult', c.appointment, t, locale)}</p>
-      )}
-      <p className="mt-2.5 text-base text-ink">{t.treatment[c.treatment]}</p>
-      {c.notes[0] && <p className="mt-1 line-clamp-2 text-base text-muted">{c.notes[0].text}</p>}
 
-      <div className="mt-auto pt-4">
-        {asking ? (
-          <WhenPicker id={`d-${c.id}`} t={t} onPick={(day) => markContacted(c.id, day)} onCancel={() => setAsking(false)} />
-        ) : (
-          <div className="grid grid-cols-2 gap-2.5">
-            <CallLink c={c} t={t} className={`${btnPrimary} !px-2`} />
-            <WaLink c={c} t={t} className={`${btnWa} !px-2`} />
-            <button type="button" onClick={() => setAsking(true)} className={`${btnLight} col-span-2`}>{t.done}</button>
-          </div>
-        )}
+      <div className="mt-4 sm:pl-20">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 sm:hidden">
+          <StatusBadge status={c.status} t={t} />
+          {late && <span className="text-[15px] font-semibold text-[#B3402F]">{dayText(c.followUp, t, locale)}</span>}
+        </p>
+        {visitToday && <p className="mt-2 text-lg font-semibold text-petrol sm:mt-0">{stepInfo('consult', c.appointment, t, locale)}</p>}
+        <p className="mt-2 text-base text-ink sm:mt-0">{t.treatment[c.treatment]}</p>
+        {c.notes[0] && <p className="mt-0.5 line-clamp-2 text-base text-muted">{c.notes[0].text}</p>}
+        <div className="mt-4 max-w-xl">
+          {asking ? (
+            <WhenPicker id={`d-${c.id}`} t={t} onPick={(day) => markContacted(c.id, day)} onCancel={() => setAsking(false)} />
+          ) : (
+            <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3">
+              <CallLink c={c} t={t} />
+              <WaLink c={c} t={t} />
+              <button type="button" onClick={() => setAsking(true)} className={`${btnLight} col-span-2 sm:col-span-1`}>{t.done}</button>
+            </div>
+          )}
+        </div>
       </div>
     </li>
   );
@@ -100,59 +153,60 @@ export function TodayPage({ contacts, t, locale, showList }) {
   const greeting = t.greeting[hour < 12 ? 'morning' : hour < 18 ? 'day' : 'evening'];
 
   return (
-    <>
-      <section className="rounded-[28px] bg-petrol p-6 text-white sm:p-8">
-        <p className="text-base text-white/80">{fmtDate(isoDay(), locale, true)}</p>
-        <h1 className="mt-1 text-3xl !text-white sm:text-4xl">{greeting}!</h1>
-        <p className="mt-2 text-lg text-white/90" aria-live="polite">{t.todayTitle(due.length)}</p>
-        <ul className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4">
-          {['new', 'due', 'open', 'month'].map((k) => (
-            <li key={k}>
-              <button
-                type="button" onClick={() => showList(k)}
-                className="flex min-h-24 w-full flex-col justify-between rounded-2xl bg-white/10 p-4 text-left transition-colors hover:bg-white/20"
-              >
-                <span className="text-3xl font-bold leading-none text-[#7FDCCF]">{contacts.filter((c) => matches(c, k)).length}</span>
-                <span className="mt-2 text-base font-medium text-white">{t.stats[k]}</span>
-              </button>
-            </li>
-          ))}
-        </ul>
+    <div className="space-y-12 lg:space-y-16">
+      <section className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+        <div className="min-w-0">
+          <p className="text-base text-muted">{fmtDate(isoDay(), locale, true)}</p>
+          <h1 className="mt-2 text-5xl lg:text-7xl">{greeting}</h1>
+          <p className="mt-4 max-w-sm text-xl text-ink" aria-live="polite">{t.todayTitle(due.length)}</p>
+        </div>
+        <div className="shrink-0"><Shapes /></div>
       </section>
 
-      <div className="mt-8 grid items-start gap-8 xl:grid-cols-[minmax(0,1fr)_320px]">
+      <ul className="grid grid-cols-2 gap-y-6 border-y border-line py-6 md:grid-cols-4">
+        {['new', 'due', 'open', 'month'].map((k, i) => (
+          <li key={k} className={i % 2 ? 'border-l border-line pl-5 md:pl-6' : `${i ? 'md:border-l md:border-line md:pl-6' : ''}`}>
+            <button type="button" onClick={() => showList(k)} className="group w-full rounded-lg text-left">
+              <span className="block text-5xl font-semibold leading-none tracking-tight text-petrol">{contacts.filter((c) => matches(c, k)).length}</span>
+              <span className="mt-2 block text-base text-ink group-hover:underline group-hover:underline-offset-4">{t.stats[k]}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <Pipeline contacts={contacts} t={t} showList={showList} />
+
+      <div className="grid items-start gap-12 xl:grid-cols-[minmax(0,1fr)_340px] xl:gap-16">
         <section>
-          <h2 className="text-2xl">{t.stats.due}</h2>
+          <h2 className="text-3xl">{t.stats.due}</h2>
           {due.length === 0 ? (
-            <p className="mt-4 rounded-3xl border border-line bg-white p-8 text-center text-lg text-ink">{t.todayEmpty}</p>
+            <p className="mt-4 text-lg text-ink">{t.todayEmpty}</p>
           ) : (
-            <ul className="mt-4 grid gap-4 md:grid-cols-2">
-              {due.map((c) => <TodayCard key={c.id} c={c} t={t} locale={locale} />)}
+            <ul className="mt-6 divide-y divide-line">
+              {due.map((c) => <TodayRow key={c.id} c={c} t={t} locale={locale} />)}
             </ul>
           )}
         </section>
-        <section>
+        <section className="rounded-xl bg-[#F3F8F7] p-5 sm:p-6">
           <h2 className="text-2xl">{t.upcoming}</h2>
-          <div className="mt-4 overflow-hidden rounded-3xl border border-line bg-white">
-            {upcoming.length === 0 && <p className="p-5 text-base text-muted">{t.upcomingEmpty}</p>}
-            <ul className="divide-y divide-line">
-              {upcoming.map((c) => (
-                <li key={c.id}>
-                  <button type="button" onClick={() => go(`c/${c.id}`)} className="flex min-h-16 w-full items-center gap-3 px-4 py-3 text-left hover:bg-mint/60">
-                    <Avatar c={c} className="h-11 w-11 text-sm" />
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-base font-semibold text-petrol">{c.name}</span>
-                      <span className="block truncate text-sm text-muted">{t.status[c.status]}</span>
-                    </span>
-                    <span className="shrink-0 text-[15px] font-semibold text-petrol">{dayText(c.followUp, t, locale)}</span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {upcoming.length === 0 && <p className="mt-3 text-base text-muted">{t.upcomingEmpty}</p>}
+          <ul className="mt-3 divide-y divide-line">
+            {upcoming.map((c) => (
+              <li key={c.id}>
+                <button type="button" onClick={() => go(`c/${c.id}`)} className="group flex min-h-16 w-full items-center gap-3.5 py-3 text-left">
+                  <Avatar c={c} className="h-11 w-11 text-sm" />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[17px] font-semibold text-petrol group-hover:underline group-hover:underline-offset-4">{c.name}</span>
+                    <StatusBadge status={c.status} t={t} />
+                  </span>
+                  <span className="shrink-0 text-[15px] font-medium text-petrol">{dayText(c.followUp, t, locale)}</span>
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
-    </>
+    </div>
   );
 }
 
@@ -176,13 +230,13 @@ export function ContactsPage({ contacts, t, locale, filters, setFilters }) {
   return (
     <>
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <h1 className="text-3xl sm:text-4xl">{t.contacts}</h1>
+        <h1 className="text-5xl lg:text-6xl">{t.contacts}</h1>
         <button type="button" onClick={() => exportCsv(list, t, locale)} className={btnLight}>
           <Download className="h-5 w-5" aria-hidden="true" /> {t.exportCsv}
         </button>
       </div>
 
-      <div className="mt-5 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
+      <div className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)_minmax(0,1fr)]">
         <label className="relative col-span-2 lg:col-span-1">
           <span className="sr-only">{t.search}</span>
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted" aria-hidden="true" />
@@ -204,11 +258,12 @@ export function ContactsPage({ contacts, t, locale, filters, setFilters }) {
           return (
             <button
               key={k} type="button" aria-pressed={on} onClick={() => set({ status: k })}
-              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-full px-4 text-[15px] font-semibold transition-colors ${
-                on ? 'bg-petrol text-white' : `${STATUS_STYLE[k] ?? 'bg-white text-petrol ring-1 ring-inset ring-line'} hover:brightness-95`
+              className={`inline-flex min-h-11 shrink-0 items-center gap-2 rounded-lg px-3.5 text-[15px] font-medium transition-colors ${
+                on ? 'bg-petrol text-white' : 'bg-white text-petrol ring-1 ring-inset ring-line hover:bg-mint'
               }`}
             >
-              {label} <span className="opacity-80">{contacts.filter((c) => matches(c, k)).length}</span>
+              {STATUS_DOT[k] && <span aria-hidden="true" className={`h-2.5 w-2.5 rounded-full ${STATUS_DOT[k]} ${on ? 'ring-2 ring-white/70' : ''}`} />}
+              {label} <span className={on ? 'text-white/80' : 'text-muted'}>{contacts.filter((c) => matches(c, k)).length}</span>
             </button>
           );
         })}
@@ -224,18 +279,18 @@ export function ContactsPage({ contacts, t, locale, filters, setFilters }) {
       </div>
 
       {list.length === 0 ? (
-        <p className="mt-2 rounded-3xl border border-line bg-white p-10 text-center text-lg text-ink">{t.noResults}</p>
+        <p className="mt-2 rounded-xl bg-[#F3F8F7] p-10 text-center text-lg text-ink">{t.noResults}</p>
       ) : (
-        <ul className="mt-2 divide-y divide-line overflow-hidden rounded-3xl border border-line bg-white shadow-soft">
+        <ul className="mt-3 divide-y divide-line border-y border-line">
           {list.map((c) => (
             <li key={c.id}>
               <button
                 type="button" onClick={() => go(`c/${c.id}`)}
-                className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 px-4 py-3.5 text-left transition-colors hover:bg-mint/60 sm:px-5 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_11.5rem] lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1.3fr)_11.5rem_11rem_auto]"
+                className="grid w-full grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-x-4 py-4 text-left transition-colors hover:bg-[#F3F8F7] md:px-2 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,1fr)_11.5rem] lg:grid-cols-[auto_minmax(0,1.1fr)_minmax(0,1.3fr)_11.5rem_11rem_auto]"
               >
                 <Avatar c={c} />
                 <span className="min-w-0">
-                  <span className="block truncate text-[17px] font-bold text-petrol">{c.name}</span>
+                  <span className="block truncate text-lg font-semibold tracking-tight text-petrol">{c.name}</span>
                   <span className="block truncate text-[15px] text-ink">{c.prefix} {c.phone}</span>
                   <span className="mt-1.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 md:hidden">
                     <StatusBadge status={c.status} t={t} />
@@ -248,10 +303,10 @@ export function ContactsPage({ contacts, t, locale, filters, setFilters }) {
                 </span>
                 <span className="hidden md:block">
                   <StatusBadge status={c.status} t={t} />
-                  <span className="mt-1 block pl-1 lg:hidden"><When c={c} t={t} locale={locale} /></span>
+                  <span className="mt-1 block pl-[18px] lg:hidden"><When c={c} t={t} locale={locale} /></span>
                 </span>
                 <span className="hidden lg:block"><When c={c} t={t} locale={locale} /></span>
-                <ChevronRight className="h-6 w-6 text-petrol/50 md:hidden lg:block" aria-hidden="true" />
+                <ChevronRight className="h-6 w-6 text-petrol md:hidden lg:block" aria-hidden="true" />
               </button>
             </li>
           ))}
