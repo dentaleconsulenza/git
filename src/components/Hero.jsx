@@ -1,5 +1,5 @@
-import { useRef, useState } from 'react';
-import { ArrowRight, CheckCircle2, Pause, Play } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowRight, CheckCircle2 } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { heroVideo } from '../data/site.js';
 import { Button, Rich, WaButton } from './ui.jsx';
@@ -9,19 +9,9 @@ const allowVideo = () =>
   !window.matchMedia('(prefers-reduced-motion: reduce)').matches && !navigator.connection?.saveData;
 
 function BackgroundVideo() {
-  const { t } = useI18n();
   const [size] = useState(() => (window.matchMedia('(min-width: 1024px)').matches ? 'wide' : 'phone'));
   const [enabled] = useState(allowVideo);
   const [started, setStarted] = useState(false);
-  const [paused, setPaused] = useState(false);
-  const ref = useRef(null);
-
-  const toggle = () => {
-    const v = ref.current;
-    if (!v) return;
-    if (v.paused) v.play().catch(() => {});
-    else v.pause();
-  };
 
   return (
     <div className="relative h-[calc(64vw+72px)] w-full sm:h-[calc(52vw+72px)] lg:absolute lg:inset-y-0 lg:left-auto lg:right-0 lg:h-auto lg:w-[68%]">
@@ -29,11 +19,9 @@ function BackgroundVideo() {
         <img src={heroVideo.poster(size)} alt="" fetchPriority="high" className="absolute inset-x-0 bottom-0 top-[72px] h-[calc(100%-72px)] w-full object-cover object-[50%_25%]" />
         {enabled && (
           <video
-            ref={ref}
             src={heroVideo.src(size)}
             autoPlay muted loop playsInline preload="auto" tabIndex={-1}
-            onPlaying={() => { setStarted(true); setPaused(false); }}
-            onPause={() => setPaused(true)}
+            onPlaying={() => setStarted(true)}
             className={`absolute inset-x-0 bottom-0 top-[72px] h-[calc(100%-72px)] w-full object-cover object-[50%_25%] ${started ? '' : 'opacity-0'}`}
           />
         )}
@@ -43,14 +31,6 @@ function BackgroundVideo() {
         <div className="absolute -inset-x-px -bottom-px h-1/4 bg-gradient-to-t from-petrol to-petrol/0 lg:hidden" />
         <div className="absolute -bottom-px -left-px top-0 hidden w-[42%] bg-gradient-to-r from-petrol from-2% via-petrol/60 to-petrol/0 lg:block" />
       </div>
-      {started && (
-        <button
-          type="button" onClick={toggle} aria-label={paused ? t('hero.play') : t('hero.pause')}
-          className="absolute right-3 top-[125px] z-10 inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol/60 text-white hover:bg-petrol sm:right-6"
-        >
-          {paused ? <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
-        </button>
-      )}
     </div>
   );
 }
