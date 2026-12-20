@@ -27,7 +27,7 @@ export const unsplash = (id, w = 1200, h) =>
   `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w}${h ? `&h=${h}` : ''}&q=75`;
 
 // HERO VIDEO: files in public/video, silent and cut to loop without a jump.
-// 'wide' (1920x1080) sits right of the text on laptops; 'phone' is the banner above it on smaller screens.
+// 'wide' (1920x1080) fills the hero on laptops; 'phone' is the banner above the text on smaller screens.
 // #t=7 starts it on the smile shown by the poster. Supplied by the client's side (Pexels 3761533).
 // The clip of Italy (public/video/italy.mp4) is Pexels 36484574, free to use, also commercially.
 export const heroVideo = {
