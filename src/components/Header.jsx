@@ -94,7 +94,6 @@ const NAV = [
   ['how', '#come-funziona'],
   ['clinics', '#cliniche-partner'],
   ['treatments', '#trattamenti'],
-  ['video', '#videoconsulto'],
   ['reviews', '#recensioni'],
   ['faq', '#faq'],
 ];

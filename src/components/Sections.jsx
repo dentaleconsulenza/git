@@ -1,59 +1,85 @@
-import {
-  ArrowRight, Bone, ClipboardCheck, Crown, Gem, Grid2x2, LayoutGrid, Smile, Sparkles, Info, MapPin, MessageCircleHeart, Phone, ShieldCheck, Star, Video,
-} from 'lucide-react';
+import { ArrowRight, Info, MapPin, Phone, Video } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
-import { clinics, contacts, images, treatmentIcons } from '../data/site.js';
+import { clinics, contacts, images } from '../data/site.js';
 import { ToothIcon } from './icons.jsx';
-import { Button, CheckItem, Img, Reveal, Rich, SectionHeader, WaButton } from './ui.jsx';
+import { Button, CheckItem, Img, LoopVideo, Reveal, Rich, SectionHeader, WaButton } from './ui.jsx';
 
 /* 6.4 Why a consultant */
-const WHY_ICONS = [MessageCircleHeart, ShieldCheck, ClipboardCheck];
+
+// Many look-alike shapes and one that stands out: "don't pick a clinic at random".
+const SHAPE = {
+  o: 'rounded-full',
+  a: 'rounded-t-full',
+  u: 'rounded-b-full',
+  q: 'rounded-tl-full',
+  w: 'rounded-tr-full',
+  e: 'rounded-br-full',
+  r: 'rounded-bl-full',
+};
+const TINT = ['bg-mint', 'bg-[#DCEFEB]', 'bg-[#CFE8E3]'];
+const FIELD = 'qoawuo' + 'reqo' + 'oaur' + 'wqoeau' + 'aorwqo';
+
+function ClinicField({ label }) {
+  return (
+    <div aria-hidden="true" className="relative grid grid-cols-6 gap-1.5 sm:gap-2">
+      <span className="relative z-10 col-span-2 col-start-4 row-span-2 row-start-2 flex aspect-square items-center justify-center rounded-full bg-petrol text-[#7FDCCF] shadow-lift ring-[6px] ring-white">
+        <ToothIcon className="h-1/2 w-1/2" strokeWidth={1.3} />
+      </span>
+      {[...FIELD].map((f, i) => (
+        <span key={i} className={`aspect-square ${SHAPE[f]} ${i === 4 || i === 20 ? 'bg-[#F6DDB0]' : TINT[(i * 7) % 3]}`} />
+      ))}
+      <span className="absolute left-[66.66%] top-[61%] z-20 -translate-x-1/2 whitespace-nowrap rounded-full bg-teal-hover px-4 py-2 text-sm font-semibold text-white shadow-soft sm:text-base">
+        {label}
+      </span>
+    </div>
+  );
+}
 
 export function Why() {
   const { t } = useI18n();
-  const cards = t('why.cards');
   return (
     <section className="section bg-white">
-      <div className="container-x">
-        <SectionHeader eyebrow={t('why.eyebrow')} title={t('why.title')} text={t('why.text')} />
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {cards.map((c, i) => {
-            const Icon = WHY_ICONS[i];
-            return (
-              <Reveal key={c.title} delay={i * 100} className="card card-accent p-7 transition-transform duration-300 hover:-translate-y-1">
-                <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-mint text-teal">
-                  <Icon className="h-6 w-6" aria-hidden="true" />
-                </span>
-                <h3 className="mt-5 text-xl">{c.title}</h3>
-                <p className="mt-2 text-muted">{c.text}</p>
-              </Reveal>
-            );
-          })}
+      <div className="container-x grid gap-x-20 gap-y-10 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.05fr)]">
+        <SectionHeader eyebrow={t('why.eyebrow')} title={t('why.title')} text={t('why.text')} center={false} />
+        <div className="mx-auto w-full max-w-lg lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:max-w-none lg:self-center">
+          <ClinicField label={t('why.pick')} />
         </div>
+        <ul className="border-t border-line">
+          {t('why.cards').map((c) => (
+            <li key={c.title} className="border-b border-line py-6">
+              <h3 className="text-2xl">{c.title}</h3>
+              <p className="mt-2 max-w-xl text-muted">{c.text}</p>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   );
 }
 
-/* 6.5 Numbers band */
+/* 6.5 Numbers: a slim band; each number leads to the section that explains it */
+const NUMBER_LINKS = ['#come-funziona', '#recensioni', '#cliniche-partner', '#consulenza'];
 
 export function Numbers() {
   const { t } = useI18n();
-  const items = t('numbers.items');
   return (
-    <section className="bg-petrol py-14 text-white sm:py-16" aria-label={t('numbers.label')}>
-      <div className="container-x">
-        <ul className="grid grid-cols-2 gap-y-10 lg:grid-cols-4 lg:divide-x lg:divide-white/10">
-          {items.map((it, i) => (
-            <Reveal as="li" key={it.label} delay={i * 80} className="px-4 text-center">
-              <div className="font-display tracking-tight text-5xl font-bold text-[#5FC9BB] sm:text-6xl">
-                {it.value}
-              </div>
-              <p className="mx-auto mt-2 max-w-[14rem] text-[15px] text-white/80">{it.label}</p>
-            </Reveal>
-          ))}
-        </ul>
-      </div>
+    <section className="bg-petrol text-white" aria-label={t('numbers.label')}>
+      <ul className="mx-auto grid max-w-7xl grid-cols-2 lg:grid-cols-4">
+        {t('numbers.items').map((it, i) => (
+          <li key={it.label} className={`border-white/15 ${i % 2 ? 'border-l' : ''} ${i > 1 ? 'border-t lg:border-t-0' : ''} ${i === 2 ? 'lg:border-l' : ''}`}>
+            <a
+              href={NUMBER_LINKS[i]}
+              className="group relative flex h-full flex-col justify-center gap-1.5 overflow-hidden px-5 py-6 focus-visible:-outline-offset-4 sm:px-8 lg:min-h-32 lg:flex-row lg:items-center lg:justify-start lg:gap-4 lg:px-6"
+            >
+              {/* Fills the tile from its corner on hover, focus or touch */}
+              <span aria-hidden="true" className="absolute -bottom-6 -left-6 h-12 w-12 scale-0 rounded-full bg-[#7FDCCF] transition-transform duration-500 ease-out group-hover:scale-[18] group-focus-visible:scale-[18] group-active:scale-[18]" />
+              <span className="relative font-display text-5xl font-semibold leading-none tracking-tighter text-[#7FDCCF] transition-colors duration-300 group-hover:text-petrol group-focus-visible:text-petrol group-active:text-petrol">{it.value}</span>
+              <span className="relative text-[15px] leading-snug text-white transition-colors duration-300 group-hover:text-petrol group-focus-visible:text-petrol group-active:text-petrol">{it.label}</span>
+              <ArrowRight aria-hidden="true" className="absolute right-4 top-4 h-5 w-5 -translate-x-2 text-petrol opacity-0 transition duration-300 group-hover:translate-x-0 group-hover:opacity-100 group-focus-visible:translate-x-0 group-focus-visible:opacity-100" />
+            </a>
+          </li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -69,11 +95,12 @@ export function HowItWorks() {
         <div className="mt-12 grid items-start gap-12 lg:grid-cols-2 lg:gap-16 [&>*]:min-w-0">
           <Reveal className="relative lg:sticky lg:top-28">
             <div className="overflow-hidden rounded-[2rem] shadow-lift">
-              <Img id={images.how} alt={t('how.imgAlt')} w={1000} h={1100} className="aspect-[10/11] w-full" />
+              {/* Pexels 6502344, free to use */}
+              <img src="/images/equipment.webp" alt={t('how.imgAlt')} width="1200" height="1320" loading="lazy" decoding="async" className="aspect-[10/11] w-full object-cover" />
             </div>
             <div className="absolute -bottom-5 left-6 right-6 flex items-center gap-3 rounded-2xl bg-petrol p-4 text-white shadow-lift sm:left-10 sm:right-auto">
               <Video className="h-5 w-5 shrink-0 text-[#5FC9BB]" aria-hidden="true" />
-              <span className="text-sm font-semibold">{t('hero.card1')}</span>
+              <span className="text-sm font-semibold">{t('how.tag')}</span>
             </div>
           </Reveal>
 
@@ -150,51 +177,6 @@ export function Clinics() {
   );
 }
 
-/* 6.8 Video consultation */
-export function VideoConsult() {
-  const { t, waLink } = useI18n();
-  return (
-    <section id="videoconsulto" className="section relative overflow-hidden bg-petrol text-white">
-      <div aria-hidden="true" className="pointer-events-none absolute -left-32 bottom-0 h-96 w-96 rounded-full bg-teal/20 blur-3xl" />
-      <div className="container-x relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        <Reveal className="relative order-2 lg:order-1">
-          <div className="overflow-hidden rounded-[2rem] ring-1 ring-white/10 shadow-lift">
-            <Img id={images.video} alt={t('video.imgAlt')} w={1000} h={760} className="aspect-[25/19] w-full" />
-          </div>
-          <div className="absolute -bottom-5 right-5 flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-semibold text-petrol shadow-lift">
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-wa opacity-60" />
-              <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-wa" />
-            </span>
-            {t('hero.card1')}
-          </div>
-        </Reveal>
-        <div className="order-1 lg:order-2">
-          <SectionHeader eyebrow={t('video.badge')} title={t('video.title')} text={t('video.text')} dark center={false} />
-          <Reveal>
-            <ul className="mt-7 space-y-3.5 text-white/90">
-              {t('video.bullets').map((b) => (
-                <CheckItem key={b} dark>{b}</CheckItem>
-              ))}
-            </ul>
-            <Button
-              href={waLink(t('wa.video'))}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="white"
-              size="lg"
-              className="mt-8"
-            >
-              <Video className="h-5 w-5 text-teal" aria-hidden="true" />
-              {t('video.cta')}
-            </Button>
-          </Reveal>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 /* 6.9 Meeting in Italy */
 export function ItalyMeeting() {
   const { t, waLink } = useI18n();
@@ -214,53 +196,8 @@ export function ItalyMeeting() {
         <Reveal className="relative">
           <div aria-hidden="true" className="absolute -inset-4 -rotate-2 rounded-[2.5rem] bg-white" />
           <div className="relative overflow-hidden rounded-[2rem] shadow-lift">
-            <Img id={images.italy} alt={t('italy.imgAlt')} w={1000} h={760} className="aspect-[25/19] w-full" />
+            <LoopVideo name="italy" alt={t('italy.imgAlt')} className="aspect-[25/19] w-full" />
           </div>
-        </Reveal>
-      </div>
-    </section>
-  );
-}
-
-/* 6.10 Treatments */
-const TREATMENT_ICON_MAP = { Grid2x2, LayoutGrid, Sparkles, Crown, Smile, Bone, Gem };
-
-function TreatmentIcon({ name }) {
-  if (name === 'tooth') return <ToothIcon className="h-6 w-6" />;
-  const Icon = TREATMENT_ICON_MAP[name] || Star;
-  return <Icon className="h-6 w-6" aria-hidden="true" />;
-}
-
-export function Treatments() {
-  const { t, waLink } = useI18n();
-  const items = t('treatments.items');
-  return (
-    <section id="trattamenti" className="section bg-white">
-      <div className="container-x">
-        <SectionHeader eyebrow={t('treatments.eyebrow')} title={t('treatments.title')} text={t('treatments.text')} />
-        <ul className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {items.map((it, i) => (
-            <Reveal as="li" key={it.name} delay={(i % 4) * 70} className="card card-accent group flex flex-col p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-lift">
-              <span className="inline-flex h-12 w-12 items-center justify-center rounded-xl bg-mint text-teal transition-colors group-hover:bg-teal group-hover:text-white">
-                <TreatmentIcon name={treatmentIcons[i]} />
-              </span>
-              <h3 className="mt-4 text-lg">{it.name}</h3>
-              <p className="mt-1.5 flex-1 text-[15px] text-muted">{it.text}</p>
-              <a
-                href={waLink(t('wa.treatment', { treatment: it.name }))}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-teal hover:text-teal-hover"
-              >
-                {t('treatments.ask')}
-                <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-              </a>
-            </Reveal>
-          ))}
-        </ul>
-        <Reveal className="mx-auto mt-8 flex max-w-3xl items-start gap-3 rounded-2xl bg-beige p-4 text-[15px]">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-[#B7791F]" aria-hidden="true" />
-          <p>{t('treatments.note')}</p>
         </Reveal>
       </div>
     </section>

@@ -12,7 +12,6 @@
   "wa": {
     "default": "Hello, I would like a free consultation for my smile.",
     "treatment": "Hello, I would like a free assessment for: {treatment}.",
-    "video": "Hello, I would like to request a video consultation with the surgeon.",
     "meeting": "Hello, I would like to arrange an in-person meeting in Italy.",
     "subtitle": "We reply in English"
   },
@@ -26,7 +25,6 @@
     "how": "How it works",
     "clinics": "Partner clinics",
     "treatments": "Treatments",
-    "video": "Video consultation",
     "reviews": "Reviews",
     "faq": "FAQ",
     "cta": "Free consultation",
@@ -35,19 +33,11 @@
     "home": "Back to top"
   },
   "hero": {
-    "title": "Your dental consultant for treatment in Albania, *with no risks and no surprises*",
-    "subtitle": "We assess your case, guide you to the right clinic among our selected partner clinics, and you talk directly with the surgeon on a video call before you travel.",
+    "title": "We bring back the smile of your dreams, *in Albania*",
+    "subtitle": "A consultant by your side, from the first call to your new smile.",
     "ctaWa": "Free consultation on WhatsApp",
     "ctaMeet": "Book a meeting in Italy",
-    "micro": "First consultation free, no strings attached",
-    "chips": [
-      "8 years of experience",
-      "180+ patients a month",
-      "2 selected partner clinics",
-      "Video call with the surgeon"
-    ],
-    "card1": "Video call with the surgeon before you travel",
-    "card2": "In-person meeting in Italy",
+    "micro": "Your first consultation is free",
     "pause": "Pause the video",
     "play": "Play the video"
   },
@@ -68,7 +58,8 @@
         "title": "Decide with clarity",
         "text": "Before you travel you meet the surgeon and receive the treatment plan and a written quote. No surprises."
       }
-    ]
+    ],
+    "pick": "The right one for you"
   },
   "numbers": {
     "label": "Our numbers",
@@ -95,7 +86,7 @@
     "eyebrow": "How it works",
     "title": "From your first message to a *dentist in Albania*, in 5 steps",
     "text": "A clear path, with one person to rely on at every stage.",
-    "imgAlt": "Bright, modern dental practice",
+    "imgAlt": "Modern dental equipment",
     "steps": [
       {
         "title": "You write to us",
@@ -118,7 +109,8 @@
         "text": "We look after you during treatment in Albania and after you return home."
       }
     ],
-    "cta": "Start with a free consultation"
+    "cta": "Start with a free consultation",
+    "tag": "Video call with the surgeon before you travel"
   },
   "clinics": {
     "eyebrow": "Dental clinic in Tirana",
@@ -135,31 +127,17 @@
     "note": "The right clinic depends on your case: we recommend one after the consultation.",
     "imgAlt": "Treatment room at a partner dental clinic in Tirana"
   },
-  "video": {
-    "badge": "What sets us apart",
-    "title": "Talk to the surgeon *before you book your trip*",
-    "text": "Before you travel we arrange a video call with the surgeon who will treat you. Ask anything you like about the treatment, the timing and the expected result. Travel only when you feel confident.",
-    "bullets": [
-      "Assessment of your case from X-rays and photos",
-      "A clear explanation of the treatment plan",
-      "Length of stay and number of trips",
-      "Your consultant joins the call and translates if needed"
-    ],
-    "cta": "Request a video consultation",
-    "imgAlt": "Video call on a laptop for a remote consultation"
-  },
   "italy": {
     "eyebrow": "Meeting in Italy",
     "title": "Prefer to talk face to face? *We'll meet you in Italy.*",
     "text": "We set up a meeting to get to know each other, look at your situation together and walk you through the whole process. Call or message us to find the right day.",
     "call": "Call",
     "wa": "Message us on WhatsApp",
-    "imgAlt": "Consultation table with coffee and documents"
+    "imgAlt": "An Italian city seen from above in the morning"
   },
   "treatments": {
     "eyebrow": "Treatments we can guide you on",
     "title": "Dental implants in Albania, All-on-4 and *smile aesthetics*",
-    "text": "We help you understand which solution fits your case and which partner clinic is best suited.",
     "ask": "Ask for an assessment",
     "items": [
       {
@@ -219,13 +197,12 @@
   "reviews": {
     "eyebrow": "Reviews",
     "title": "What the patients *we've assisted* say",
-    "rating": "4.9/5",
-    "ratingLabel": "Average rating",
-    "demoLabel": "Demo reviews: to be replaced with real reviews",
     "placeholder": "Sample",
     "videoTitle": "Video testimonials",
     "videoPlaceholder": "Demo video",
-    "play": "Play video testimonial from"
+    "play": "Play video testimonial from",
+    "prev": "Previous reviews",
+    "next": "Next reviews"
   },
   "form": {
     "badge": "Free consultation · No obligation",

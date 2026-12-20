@@ -1,6 +1,12 @@
-import { Check } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Pause, Play } from 'lucide-react';
+import { useI18n } from '../i18n/index.jsx';
 import { WhatsAppIcon } from './icons.jsx';
 import { unsplash } from '../data/site.js';
+
+/** "All-on-4" must never break across two lines. */
+const keepTogether = (text) =>
+  text.split(/(All-on-\d)/).map((x, i) => (i % 2 ? <span key={i} className="whitespace-nowrap">{x}</span> : x));
 
 /** Renders "*text*" segments as teal highlights. */
 export function Rich({ text, highlightClass = 'text-teal' }) {
@@ -8,9 +14,9 @@ export function Rich({ text, highlightClass = 'text-teal' }) {
   const parts = text.split(/\*(.+?)\*/g);
   return parts.map((p, i) =>
     i % 2 === 1 ? (
-      <span key={i} className={highlightClass}>{p}</span>
+      <span key={i} className={highlightClass}>{keepTogether(p)}</span>
     ) : (
-      <span key={i}>{p}</span>
+      <span key={i}>{keepTogether(p)}</span>
     )
   );
 }
@@ -102,6 +108,55 @@ export function Img({ id, alt, w = 1200, h, className = '', eager = false, sizes
       fetchPriority={eager ? 'high' : undefined}
       className={`object-cover ${className}`}
     />
+  );
+}
+
+/**
+ * Silent looping clip from public/video (name.mp4 + name.jpg). Loads only when it comes
+ * near the screen and stops when it leaves; just the picture for less motion or saved data.
+ */
+export function LoopVideo({ name, alt, className = '' }) {
+  const { t } = useI18n();
+  const ref = useRef(null);
+  const [src, setSrc] = useState(null);
+  const [paused, setPaused] = useState(false);
+  const stopped = useRef(false); // stopped by hand: do not restart on scroll
+
+  useEffect(() => {
+    const v = ref.current;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches || navigator.connection?.saveData;
+    if (!v || still) return undefined;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return v.pause();
+      setSrc(`/video/${name}.mp4`);
+      if (!stopped.current) v.play().catch(() => {});
+    }, { rootMargin: '200px' });
+    io.observe(v);
+    return () => io.disconnect();
+  }, [name]);
+
+  const toggle = () => {
+    stopped.current = !stopped.current;
+    setPaused(stopped.current);
+    if (stopped.current) ref.current?.pause();
+    else ref.current?.play().catch(() => {});
+  };
+
+  return (
+    <div className="relative">
+      <video
+        ref={ref} src={src ?? undefined} poster={`/video/${name}.jpg`} role="img" aria-label={alt}
+        autoPlay muted loop playsInline preload="none" tabIndex={-1} className={`block object-cover ${className}`}
+      />
+      {src && (
+        <button
+          type="button" onClick={toggle} aria-label={paused ? t('hero.play') : t('hero.pause')}
+          className="absolute right-4 top-4 inline-flex h-11 w-11 items-center justify-center rounded-full bg-petrol/60 text-white hover:bg-petrol"
+        >
+          {paused ? <Play className="h-4 w-4" fill="currentColor" aria-hidden="true" /> : <Pause className="h-4 w-4" fill="currentColor" aria-hidden="true" />}
+        </button>
+      )}
+    </div>
   );
 }
 

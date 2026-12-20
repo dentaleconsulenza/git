@@ -1,8 +1,9 @@
 import { Header, TopBar } from './components/Header.jsx';
 import Hero from './components/Hero.jsx';
 import {
-  Clinics, HowItWorks, Included, ItalyMeeting, Numbers, Treatments, VideoConsult, Why,
+  Clinics, HowItWorks, Included, ItalyMeeting, Numbers, Why,
 } from './components/Sections.jsx';
+import Treatments from './components/Treatments.jsx';
 import Reviews from './components/Reviews.jsx';
 import LeadForm from './components/LeadForm.jsx';
 import { Faq, FinalCta, FloatingWhatsApp, Footer } from './components/Footer.jsx';
@@ -18,7 +19,6 @@ export default function App() {
         <Numbers />
         <HowItWorks />
         <Clinics />
-        <VideoConsult />
         <ItalyMeeting />
         <Treatments />
         <Included />

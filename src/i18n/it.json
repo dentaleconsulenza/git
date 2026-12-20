@@ -12,7 +12,6 @@
   "wa": {
     "default": "Ciao, vorrei una consulenza gratuita per il mio sorriso.",
     "treatment": "Ciao, vorrei una valutazione gratuita per: {treatment}.",
-    "video": "Ciao, vorrei richiedere un videoconsulto con il chirurgo.",
     "meeting": "Ciao, vorrei fissare un incontro di persona in Italia.",
     "subtitle": "Rispondiamo in italiano"
   },
@@ -26,7 +25,6 @@
     "how": "Come funziona",
     "clinics": "Cliniche partner",
     "treatments": "Trattamenti",
-    "video": "Videoconsulto",
     "reviews": "Recensioni",
     "faq": "FAQ",
     "cta": "Consulenza gratuita",
@@ -35,19 +33,11 @@
     "home": "Torna all'inizio"
   },
   "hero": {
-    "title": "Il tuo consulente dentale per curarti in Albania, *senza rischi e senza sorprese*",
-    "subtitle": "Valutiamo il tuo caso, ti indirizziamo alla clinica giusta tra le nostre cliniche partner selezionate e parli direttamente con il chirurgo, in videochiamata, prima di partire.",
+    "title": "Ti ridiamo il sorriso dei tuoi sogni, *in Albania*",
+    "subtitle": "Un consulente al tuo fianco, dalla prima chiamata al nuovo sorriso.",
     "ctaWa": "Consulenza gratuita su WhatsApp",
     "ctaMeet": "Prenota un incontro in Italia",
-    "micro": "Prima consulenza gratuita e senza impegno",
-    "chips": [
-      "8 anni di esperienza",
-      "180+ pazienti al mese",
-      "2 cliniche partner selezionate",
-      "Videoconsulto con il chirurgo"
-    ],
-    "card1": "Videochiamata con il chirurgo prima della partenza",
-    "card2": "Incontro di persona in Italia",
+    "micro": "Prima consulenza gratuita",
     "pause": "Metti in pausa il video",
     "play": "Riproduci il video"
   },
@@ -68,7 +58,8 @@
         "title": "Decidi con chiarezza",
         "text": "Prima di partire conosci il chirurgo, il piano di trattamento e il preventivo scritto. Nessuna sorpresa."
       }
-    ]
+    ],
+    "pick": "Quella giusta per te"
   },
   "numbers": {
     "label": "I nostri numeri",
@@ -95,7 +86,7 @@
     "eyebrow": "Come funziona",
     "title": "Dal primo messaggio al *dentista in Albania*, in 5 passi",
     "text": "Un percorso chiaro, con una persona di riferimento in ogni fase.",
-    "imgAlt": "Studio dentistico moderno e luminoso",
+    "imgAlt": "Strumenti moderni di uno studio dentistico",
     "steps": [
       {
         "title": "Ci scrivi",
@@ -118,7 +109,8 @@
         "text": "Ti seguiamo durante le cure in Albania e anche dopo il rientro a casa."
       }
     ],
-    "cta": "Inizia con una consulenza gratuita"
+    "cta": "Inizia con una consulenza gratuita",
+    "tag": "Videochiamata con il chirurgo prima della partenza"
   },
   "clinics": {
     "eyebrow": "Clinica dentale a Tirana",
@@ -135,31 +127,17 @@
     "note": "La scelta della clinica dipende dal tuo caso: te la consigliamo dopo la consulenza.",
     "imgAlt": "Sala di trattamento di una clinica dentale partner a Tirana"
   },
-  "video": {
-    "badge": "Il nostro punto di forza",
-    "title": "Parla con il chirurgo *prima di prenotare il viaggio*",
-    "text": "Prima di partire organizziamo una videochiamata con il chirurgo che si occuperà di te. Puoi fare tutte le domande che vuoi sul trattamento, sui tempi e sul risultato atteso. Parti solo quando ti senti sicuro.",
-    "bullets": [
-      "Valutazione del tuo caso su radiografia e foto",
-      "Spiegazione chiara del piano di trattamento",
-      "Tempi di permanenza e numero di viaggi",
-      "Il consulente è presente durante la chiamata e traduce se necessario"
-    ],
-    "cta": "Richiedi il videoconsulto",
-    "imgAlt": "Videochiamata su laptop per un consulto a distanza"
-  },
   "italy": {
     "eyebrow": "Incontro in Italia",
     "title": "Preferisci parlarne di persona? *Ti incontriamo in Italia.*",
     "text": "Fissiamo un incontro per conoscerci, guardare insieme la tua situazione e spiegarti tutto il percorso. Chiamaci o scrivici per trovare il giorno giusto.",
     "call": "Chiama",
     "wa": "Scrivici su WhatsApp",
-    "imgAlt": "Tavolo per un incontro di consulenza con caffè e documenti"
+    "imgAlt": "Una città italiana vista dall'alto al mattino"
   },
   "treatments": {
     "eyebrow": "Trattamenti per cui ti orientiamo",
     "title": "Impianti dentali in Albania, All-on-4 e *estetica del sorriso*",
-    "text": "Ti aiutiamo a capire quale soluzione è adatta al tuo caso e quale clinica partner è la più indicata.",
     "ask": "Chiedi una valutazione",
     "items": [
       {
@@ -219,13 +197,12 @@
   "reviews": {
     "eyebrow": "Recensioni",
     "title": "Cosa dicono i pazienti *che abbiamo seguito*",
-    "rating": "4,9/5",
-    "ratingLabel": "Valutazione media",
-    "demoLabel": "Recensioni demo: da sostituire con recensioni reali",
     "placeholder": "Esempio",
     "videoTitle": "Videotestimonianze",
     "videoPlaceholder": "Video demo",
-    "play": "Riproduci la videotestimonianza di"
+    "play": "Riproduci la videotestimonianza di",
+    "prev": "Recensioni precedenti",
+    "next": "Recensioni successive"
   },
   "form": {
     "badge": "Consulenza gratuita · Senza impegno",

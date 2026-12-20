@@ -98,7 +98,6 @@ export function Footer() {
   const links = [
     ['how', '#come-funziona'],
     ['clinics', '#cliniche-partner'],
-    ['video', '#videoconsulto'],
     ['faq', '#faq'],
   ];
   return (

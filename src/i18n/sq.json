@@ -12,7 +12,6 @@
   "wa": {
     "default": "Përshëndetje, dua një konsultë falas për dhëmbët e mi.",
     "treatment": "Përshëndetje, dua një vlerësim falas për: {treatment}.",
-    "video": "Përshëndetje, dua të kërkoj një videokonsultë me kirurgun.",
     "meeting": "Përshëndetje, dua të caktoj një takim në Itali.",
     "subtitle": "Përgjigjemi në shqip"
   },
@@ -26,7 +25,6 @@
     "how": "Si funksionon",
     "clinics": "Klinikat partnere",
     "treatments": "Trajtimet",
-    "video": "Videokonsulta",
     "reviews": "Vlerësimet",
     "faq": "Pyetje",
     "cta": "Konsultë falas",
@@ -35,19 +33,11 @@
     "home": "Kthehu në fillim"
   },
   "hero": {
-    "title": "Konsulenti yt dentar për t'u kuruar në Shqipëri, *pa rreziqe dhe pa surpriza*",
-    "subtitle": "Vlerësojmë rastin tënd, të drejtojmë te klinika e duhur mes klinikave tona partnere dhe flet drejtpërdrejt me kirurgun, me videotelefonatë, para se të nisesh.",
+    "title": "Të rikthejmë buzëqeshjen e ëndrrave, *në Shqipëri*",
+    "subtitle": "Një konsulent pranë teje, nga telefonata e parë deri te buzëqeshja e re.",
     "ctaWa": "Konsultë falas në WhatsApp",
     "ctaMeet": "Cakto një takim në Itali",
-    "micro": "Konsulta e parë është falas dhe pa detyrim",
-    "chips": [
-      "8 vjet përvojë",
-      "180+ pacientë në muaj",
-      "2 klinika partnere të përzgjedhura",
-      "Videokonsultë me kirurgun"
-    ],
-    "card1": "Videotelefonatë me kirurgun para nisjes",
-    "card2": "Takim personal në Itali",
+    "micro": "Konsulta e parë është falas",
     "pause": "Ndalo videon",
     "play": "Luaj videon"
   },
@@ -68,7 +58,8 @@
         "title": "Vendos me qartësi",
         "text": "Para nisjes njeh kirurgun, planin e trajtimit dhe preventivin me shkrim. Asnjë surprizë."
       }
-    ]
+    ],
+    "pick": "Ajo e duhura për ty"
   },
   "numbers": {
     "label": "Shifrat tona",
@@ -95,7 +86,7 @@
     "eyebrow": "Si funksionon",
     "title": "Nga mesazhi i parë te *dentisti në Shqipëri*, në 5 hapa",
     "text": "Një rrugëtim i qartë, me një person reference në çdo fazë.",
-    "imgAlt": "Klinikë dentare moderne dhe e ndriçuar",
+    "imgAlt": "Pajisje moderne dentare",
     "steps": [
       {
         "title": "Na shkruan",
@@ -118,7 +109,8 @@
         "text": "Të ndjekim gjatë kurave në Shqipëri dhe edhe pasi kthehesh në shtëpi."
       }
     ],
-    "cta": "Fillo me një konsultë falas"
+    "cta": "Fillo me një konsultë falas",
+    "tag": "Videotelefonatë me kirurgun para nisjes"
   },
   "clinics": {
     "eyebrow": "Klinikë dentare në Tiranë",
@@ -135,31 +127,17 @@
     "note": "Zgjedhja e klinikës varet nga rasti yt: ta këshillojmë pas konsultës.",
     "imgAlt": "Sallë trajtimi në një klinikë dentare partnere në Tiranë"
   },
-  "video": {
-    "badge": "Pika jonë e fortë",
-    "title": "Fol me kirurgun *para se të rezervosh udhëtimin*",
-    "text": "Para nisjes organizojmë një videotelefonatë me kirurgun që do të kujdeset për ty. Mund të bësh të gjitha pyetjet që dëshiron për trajtimin, kohën dhe rezultatin e pritur. Nisu vetëm kur ndihesh i sigurt.",
-    "bullets": [
-      "Vlerësim i rastit tënd mbi radiografinë dhe fotot",
-      "Shpjegim i qartë i planit të trajtimit",
-      "Kohëzgjatja e qëndrimit dhe numri i udhëtimeve",
-      "Konsulenti është i pranishëm gjatë telefonatës dhe përkthen kur duhet"
-    ],
-    "cta": "Kërko videokonsultën",
-    "imgAlt": "Videotelefonatë në laptop për një konsultë në distancë"
-  },
   "italy": {
     "eyebrow": "Takim në Itali",
     "title": "Preferon të flasim ballë për ballë? *Takohemi në Itali.*",
     "text": "Caktojmë një takim për t'u njohur, për të parë bashkë situatën tënde dhe për të të shpjeguar gjithë rrugëtimin. Na telefono ose na shkruaj për të gjetur ditën e duhur.",
     "call": "Telefono",
     "wa": "Na shkruaj në WhatsApp",
-    "imgAlt": "Tavolinë për një takim konsulence me kafe dhe dokumente"
+    "imgAlt": "Një qytet italian nga lart në mëngjes"
   },
   "treatments": {
     "eyebrow": "Trajtimet për të cilat të orientojmë",
     "title": "Implante dentare në Shqipëri, All-on-4 dhe *estetikë e buzëqeshjes*",
-    "text": "Të ndihmojmë të kuptosh cila zgjidhje i përshtatet rastit tënd dhe cila klinikë partnere është më e përshtatshme.",
     "ask": "Kërko një vlerësim",
     "items": [
       {
@@ -219,13 +197,12 @@
   "reviews": {
     "eyebrow": "Vlerësimet",
     "title": "Çfarë thonë pacientët *që kemi ndjekur*",
-    "rating": "4,9/5",
-    "ratingLabel": "Vlerësimi mesatar",
-    "demoLabel": "Vlerësime demo: do të zëvendësohen me vlerësime reale",
     "placeholder": "Shembull",
     "videoTitle": "Dëshmi me video",
     "videoPlaceholder": "Video demo",
-    "play": "Luaj dëshminë me video të"
+    "play": "Luaj dëshminë me video të",
+    "prev": "Vlerësimet e mëparshme",
+    "next": "Vlerësimet e tjera"
   },
   "form": {
     "badge": "Konsultë falas · Pa detyrim",
