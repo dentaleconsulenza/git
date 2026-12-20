@@ -2,6 +2,7 @@ import { ArrowRight, Info, MapPin, Phone, Video } from 'lucide-react';
 import { useI18n } from '../i18n/index.jsx';
 import { clinics, contacts, images } from '../data/site.js';
 import { ToothIcon } from './icons.jsx';
+import Steps from './Steps.jsx';
 import { Button, CheckItem, Img, LoopVideo, Reveal, Rich, SectionHeader, WaButton } from './ui.jsx';
 
 /* 6.4 Why a consultant */
@@ -87,7 +88,6 @@ export function Numbers() {
 /* 6.6 How it works */
 export function HowItWorks() {
   const { t, waLink } = useI18n();
-  const steps = t('how.steps');
   return (
     <section id="come-funziona" className="section bg-mint/60">
       <div className="container-x">
@@ -105,20 +105,7 @@ export function HowItWorks() {
           </Reveal>
 
           <div>
-            <ol className="relative">
-              <span aria-hidden="true" className="absolute bottom-8 left-[27px] top-8 w-px bg-teal/30" />
-              {steps.map((s, i) => (
-                <Reveal as="li" key={s.title} delay={i * 80} className="relative flex gap-5 pb-8 last:pb-0">
-                  <span className="relative z-10 inline-flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-4 border-mint bg-teal font-display tracking-tight text-lg font-bold text-white shadow-soft">
-                    {String(i + 1).padStart(2, '0')}
-                  </span>
-                  <div className="card flex-1 p-5">
-                    <h3 className="text-lg">{s.title}</h3>
-                    <p className="mt-1.5 text-[15px] text-muted">{s.text}</p>
-                  </div>
-                </Reveal>
-              ))}
-            </ol>
+            <Steps steps={t('how.steps')} />
             <Reveal className="mt-8 sm:pl-[76px]">
               <WaButton href={waLink()} label={t('how.cta')} sub={t('wa.subtitle')} />
             </Reveal>
